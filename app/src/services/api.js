@@ -32,5 +32,18 @@ async function requisitar(caminho, opcoes) {
     return null;
   }
 
-  //   FUNÇÕES TELAS AQUI
+// GET /profissionais → PageResponse { conteudo, pagina, tamanho, totalElementos, totalPaginas, primeira, ultima }
+export function listarProfissionais({
+  nome,
+  nomeExibicao,
+  profissao,
+  disponibilidade,
+  page = 0,
+  size = 9,
+  sort
+
+} = {}) {
+  const params = new URLSearchParams({ page:String(page), size: String(size)});
+  if (nome)
+}
 }

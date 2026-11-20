@@ -17,23 +17,24 @@ import br.com.trampo.api.model.Profissional;
 
 public interface ProfissionalRepository extends JpaRepository<Profissional, Long> {
 
-        boolean existsByNomeExibicao(String nomeExibicao);
+        boolean existsByNomeExibicaoBusca(String nomeExibicaoBusca);
 
-        boolean existsByNomeExibicaoAndIdNot(String nomeExibicao, Long id);
+        boolean existsByNomeExibicaoBuscaAndIdNot(String nomeExibicaoBusca, Long id);
 
         @Query(value = """
-                                SELECT p FROM Profissional p
-                                WHERE (:nome IS NULL OR LOWER(p.nome) LIKE LOWER (CONCAT('%', :nome, '%')))
-                                AND (:nomeExibicao IS NULL OR LOWER(p.nomeExibicao) LIKE LOWER (CONCAT('%', :nomeExibicao, '%')))
-                                AND (:profissao IS NULL OR p.profissao = :profissao)
-                                AND (:disponibilidade IS NULL OR p.disponibilidade <> br.com.trampo.api.model.Disponibilidade.INDISPONIVEL OR (p.disponibilidade = :disponibilidade)
-                                )
+                        SELECT p FROM Profissional p
+                        WHERE (:nome IS NULL OR LOWER(p.nome) LIKE LOWER (CONCAT('%', :nome, '%')))
+                        AND (:nomeExibicao IS NULL OR LOWER(p.nomeExibicao) LIKE LOWER (CONCAT('%', :nomeExibicao, '%')))
+                        AND (:profissao IS NULL OR p.profissao = :profissao)
+                        AND (:incluirIndisponiveis = true OR p.disponibilidade <> br.com.trampo.api.model.Disponibilidade.INDISPONIVEL)
+                        AND (:disponibilidade IS NULL OR p.disponibilidade  = :disponibilidade)
                         """)
         Page<Profissional> buscarComFiltros(
                         @Param("nome") String nome,
                         @Param("nomeExibicao") String nomeExibicao,
                         @Param("profissao") Profissao profissao,
                         @Param("disponibilidade") Disponibilidade disponibilidade,
+                        @Param("incluirIndisponiveis") boolean incluirIndisponiveis,
                         Pageable pageable);
 
         // VERSÕES ANTIGAS

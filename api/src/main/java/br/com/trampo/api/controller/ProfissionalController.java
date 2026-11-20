@@ -48,7 +48,7 @@ public class ProfissionalController {
             @RequestParam(required = false) Disponibilidade disponibilidade,
             @PageableDefault(size = 9, sort = "nomeExibicao", direction = Sort.Direction.DESC) Pageable pageable) {
 
-        PageResponse<ProfissionalResponseDTO> response = service.listarTodosProfissionais(nome, nomeExibicao, profissao,
+        PageResponse<ProfissionalResponseDTO> response = service.listarProfissionais(nome, nomeExibicao, profissao,
                 disponibilidade, pageable);
 
         return ResponseEntity.ok(response);
@@ -59,6 +59,7 @@ public class ProfissionalController {
         return ResponseEntity.ok(service.buscarPorId(id));
     }
 
+    // MOVER PARA ProfissionalGestaoController eventualmente?
     @PutMapping("/{id}")
     public ResponseEntity<ProfissionalResponseDTO> atualizarProfissional(@PathVariable Long id,
             @Valid @RequestBody ProfissionalRequestDTO request) {

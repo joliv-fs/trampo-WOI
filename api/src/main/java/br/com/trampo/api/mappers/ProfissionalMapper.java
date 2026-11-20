@@ -5,9 +5,14 @@ import org.springframework.stereotype.Component;
 import br.com.trampo.api.dto.ProfissionalRequestDTO;
 import br.com.trampo.api.dto.ProfissionalResponseDTO;
 import br.com.trampo.api.model.Profissional;
+import br.com.trampo.api.util.TextoUtil;
 
 @Component
 public class ProfissionalMapper {
+
+    private String limparContato(String contato) {
+        return contato == null ? null : contato.replaceAll("\\D", "");
+    }
 
     public Profissional toEntity(ProfissionalRequestDTO dto) {
         if (dto == null)
@@ -15,10 +20,10 @@ public class ProfissionalMapper {
 
         Profissional profissional = new Profissional();
 
-        profissional.setNome(dto.nome());
-        profissional.setContato(dto.contato());
-        profissional.setNomeExibicao(dto.nomeExibicao());
-        profissional.setResumoProfissional(dto.resumoProfissional());
+        profissional.setNome(TextoUtil.limpar(dto.nome()));
+        profissional.setContato(limparContato(dto.contato()));
+        profissional.setNomeExibicao(TextoUtil.limpar(dto.nomeExibicao()));
+        profissional.setResumoProfissional(TextoUtil.limpar(dto.resumoProfissional()));
         profissional.setProfissao(dto.profissao());
         profissional.setDisponibilidade(dto.disponibilidade());
         return profissional;
@@ -51,16 +56,16 @@ public class ProfissionalMapper {
             return;
 
         if (dto.nome() != null && !dto.nome().isBlank()) {
-            profissional.setNome(dto.nome().trim());
+            profissional.setNome(TextoUtil.limpar(dto.nome()));
         }
         if (dto.contato() != null && !dto.contato().isBlank()) {
-            profissional.setContato(dto.contato().trim());
+            profissional.setContato(limparContato(dto.contato()));
         }
         if (dto.nomeExibicao() != null && !dto.nomeExibicao().isBlank()) {
-            profissional.setNomeExibicao(dto.nomeExibicao().trim());
+            profissional.setNomeExibicao(TextoUtil.limpar(dto.nomeExibicao()));
         }
         if (dto.resumoProfissional() != null && !dto.resumoProfissional().isBlank()) {
-            profissional.setResumoProfissional(dto.resumoProfissional().trim());
+            profissional.setResumoProfissional(TextoUtil.limpar(dto.resumoProfissional()));
         }
         if (dto.profissao() != null) {
             profissional.setProfissao(dto.profissao());
