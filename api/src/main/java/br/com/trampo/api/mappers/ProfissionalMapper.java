@@ -48,7 +48,8 @@ public class ProfissionalMapper {
                 profissional.getProfissao(),
                 profissaoDescricao,
                 profissional.getDisponibilidade(),
-                disponibilidadeDescricao);
+                disponibilidadeDescricao,
+                profissional.isAnuncioAtivo());
     }
 
     public void copyToEntity(ProfissionalRequestDTO dto, Profissional profissional) {

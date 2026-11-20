@@ -25,17 +25,19 @@ public class ProfissionalGestaoController {
     private final ProfissionalService service;
 
     @GetMapping
-    public ResponseEntity<PageResponse<ProfissionalResponseDTO>> listar(
+    public ResponseEntity<PageResponse<ProfissionalResponseDTO>> listarParaGestao(
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) String nomeExibicao,
             @RequestParam(required = false) Profissao profissao,
             @RequestParam(required = false) Disponibilidade disponibilidade,
             @PageableDefault(size = 9, sort = "nomeExibicao", direction = Sort.Direction.DESC) Pageable pageable) {
-        return ResponseEntity.ok(service.listarParaGestao(nome, nomeExibicao, profissao, disponibilidade, pageable));
+        return ResponseEntity
+                .ok(service.listarProfissionais(nome, nomeExibicao, profissao, disponibilidade, true, pageable));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ProfissionalResponseDTO> buscarPorId(@PathVariable Long id) {
-        return ResponseEntity.ok(service.buscarPorIdParaGestao(id));
+        return ResponseEntity.ok(service.buscarPorId(id, true));
     }
+
 }

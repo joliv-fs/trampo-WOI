@@ -13,7 +13,8 @@ public record ProfissionalResponseDTO(Long id,
         Profissao profissao,
         String profissaoDescricao,
         Disponibilidade disponibilidade,
-        String disponibilidadeDescricao) {
+        String disponibilidadeDescricao,
+        boolean anuncioAtivo) {
 
     public static ProfissionalResponseDTO from(Profissional profissional) {
         return new ProfissionalResponseDTO(profissional.getId(),
@@ -24,6 +25,7 @@ public record ProfissionalResponseDTO(Long id,
                 profissional.getProfissao(),
                 profissional.getProfissao().getDescricao(),
                 profissional.getDisponibilidade(),
-                profissional.getDisponibilidade().getDescricao());
+                profissional.getDisponibilidade().getDescricao(),
+                profissional.isAnuncioAtivo());
     }
 }

@@ -23,10 +23,10 @@ public interface ProfissionalRepository extends JpaRepository<Profissional, Long
 
         @Query(value = """
                         SELECT p FROM Profissional p
-                        WHERE (:nome IS NULL OR LOWER(p.nome) LIKE LOWER (CONCAT('%', :nome, '%')))
-                        AND (:nomeExibicao IS NULL OR LOWER(p.nomeExibicao) LIKE LOWER (CONCAT('%', :nomeExibicao, '%')))
+                        WHERE (:nome IS NULL OR p.nomeBusca LIKE CONCAT('%', :nome, '%'))
+                        AND (:nomeExibicao IS NULL OR p.nomeExibicaoBusca LIKE CONCAT('%', :nomeExibicao, '%'))
                         AND (:profissao IS NULL OR p.profissao = :profissao)
-                        AND (:incluirIndisponiveis = true OR p.disponibilidade <> br.com.trampo.api.model.Disponibilidade.INDISPONIVEL)
+                        AND (:incluirInativos = true OR p.anuncioAtivo = true)
                         AND (:disponibilidade IS NULL OR p.disponibilidade  = :disponibilidade)
                         """)
         Page<Profissional> buscarComFiltros(
@@ -34,7 +34,7 @@ public interface ProfissionalRepository extends JpaRepository<Profissional, Long
                         @Param("nomeExibicao") String nomeExibicao,
                         @Param("profissao") Profissao profissao,
                         @Param("disponibilidade") Disponibilidade disponibilidade,
-                        @Param("incluirIndisponiveis") boolean incluirIndisponiveis,
+                        @Param("incluirInativos") boolean incluirInativos,
                         Pageable pageable);
 
         // VERSÕES ANTIGAS

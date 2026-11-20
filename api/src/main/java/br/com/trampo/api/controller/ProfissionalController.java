@@ -49,14 +49,14 @@ public class ProfissionalController {
             @PageableDefault(size = 9, sort = "nomeExibicao", direction = Sort.Direction.DESC) Pageable pageable) {
 
         PageResponse<ProfissionalResponseDTO> response = service.listarProfissionais(nome, nomeExibicao, profissao,
-                disponibilidade, pageable);
+                disponibilidade, false, pageable);
 
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ProfissionalResponseDTO> buscarPorId(@PathVariable Long id) {
-        return ResponseEntity.ok(service.buscarPorId(id));
+        return ResponseEntity.ok(service.buscarPorId(id, false));
     }
 
     // MOVER PARA ProfissionalGestaoController eventualmente?
@@ -77,6 +77,14 @@ public class ProfissionalController {
     public ResponseEntity<Void> alterarDisponibilidade(@PathVariable Long id,
             @RequestParam Disponibilidade novaDisponibilidade) {
         service.alterarDisponibilidade(id, novaDisponibilidade);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/ativo")
+    public ResponseEntity<Void> alterarAnuncioAtivo(@PathVariable Long id,
+            @RequestParam boolean anuncioAtivo) {
+        service.alterarAnuncioAtivo(id, anuncioAtivo);
 
         return ResponseEntity.noContent().build();
     }

@@ -53,6 +53,10 @@ public class Profissional {
     @Column(nullable = false)
     private Disponibilidade disponibilidade;
 
+    @Setter
+    @Column(nullable = false)
+    private boolean anuncioAtivo = true;
+
     // NOVO
     @Column(length = 100)
     private String nomeBusca;
