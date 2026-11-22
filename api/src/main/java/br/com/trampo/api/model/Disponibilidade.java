@@ -6,8 +6,8 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public enum Disponibilidade {
-    IMEDIATA("Atendimento imediato"),
-    AGENDAMENTO("Atendimento por agendamento");
+    IMEDIATA("Imediata"),
+    AGENDAMENTO("Agendamento");
 
     private final String descricao;
 

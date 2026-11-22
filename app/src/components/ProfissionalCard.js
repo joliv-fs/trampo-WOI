@@ -1,46 +1,113 @@
-const COR_DISPONIBILIDADE = {
-  IMEDIATA: "#2e7d32",
-  AGENDAMENTO: "#e8710a",
-};
+import React from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Linking,
+  StyleSheet,
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { VERDE_LIMAO, ROSA_CLARO, TEXTO_ESCURO } from "./cores";
 
-export default function ProfissionalCard({ profissional, onPress }) {
-  const cor = COR_DISPONIBILIDADE[profissional.disponibilidade];
+export default function ProfissionalCard({ profissional }) {
+  function abrirWhatsApp() {
+    const mensagem = `Olá, ${profissional.nomeExibicao}! Vi seu anúncio no Trampô e gostaria de solicitar um orçamento.`;
+    const url = `https://wa.me/55${profissional.contato}?text=${encodeURIComponent(mensagem)}`;
+    Linking.openURL(url);
+  }
+
+  const imediata = profissional.disponibilidade === "IMEDIATA";
 
   return (
-    <Pressable style={styles.card} onPress={() => onPress?.(profissional)}>
-      <View style={styles.info}>
-        <Text style={styles.titulo}>{profissional.nomeExibicao}</Text>
-        <Text style={styles.detalhe}>{profissional.profissaoDescricao}</Text>
+    <View style={styles.card}>
+      <View style={styles.cardTopo}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.cardNome}>{profissional.nomeExibicao}</Text>
+          <Text style={styles.cardEspecialidade}>
+            {profissional.profissaoDescricao}
+          </Text>
+        </View>
 
-        {profissional.resumoProfissional ? (
-          <Text style={styles.resumo}>{profissional.resumoProfissional}</Text>
-        ) : null}
-
-        <View style={styles.badge}>
-          <View style={[styles.dot, { backgroundColor: cor }]}></View>
-          <Text style={[styles.badgeTexto, { backgroundColor: cor }]}>
+        <View
+          style={[
+            styles.etiqueta,
+            imediata ? styles.etiquetaImediata : styles.etiquetaAgendamento,
+          ]}
+        >
+          <Text style={styles.etiquetaTexto}>
             {profissional.disponibilidadeDescricao}
           </Text>
         </View>
       </View>
-    </Pressable>
+
+      <Text style={styles.cardDescricao} numberOfLines={2}>
+        {profissional.resumoProfissional}
+      </Text>
+
+      <TouchableOpacity style={styles.botaoWhatsApp} onPress={abrirWhatsApp}>
+        <Ionicons name="logo-whatsapp" size={20} color={TEXTO_ESCURO} />
+        <Text style={styles.botaoWhatsAppTexto}>WhatsApp</Text>
+      </TouchableOpacity>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 16,
     padding: 16,
-    borderRadius: 8,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: "#e5e5e5",
+    marginBottom: 16,
   },
-  info: { gap: 4 },
-  titulo: { fontSize: 18, fontWeight: "bold", color: "#333" },
-  detalhe: { fontSize: 14, color: "#555" },
-  resumo: { fontSize: 13, color: "#555", marginTop: 2 },
-  badge: { flexDirection: "row", alignItems: "center", marginTop: 8, gap: 6 },
-  dot: { width: 10, height: 10, borderRadius: 5 },
-  badgeTexto: { fontSize: 13, fontWeight: "600" },
+  cardTopo: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    marginBottom: 8,
+  },
+  cardNome: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: "#1F1F1F",
+  },
+  cardEspecialidade: {
+    fontSize: 13,
+    color: "#666",
+    marginTop: 2,
+  },
+  cardDescricao: {
+    fontSize: 14,
+    color: "#444",
+    lineHeight: 20,
+    marginBottom: 14,
+  },
+  etiqueta: {
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+  },
+  etiquetaImediata: {
+    backgroundColor: VERDE_LIMAO,
+  },
+  etiquetaAgendamento: {
+    backgroundColor: "#F8E3DA",
+  },
+  etiquetaTexto: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#1F3D34",
+  },
+  botaoWhatsApp: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: VERDE_LIMAO,
+    height: 46,
+    borderRadius: 23,
+  },
+  botaoWhatsAppTexto: {
+    marginLeft: 8,
+    fontSize: 15,
+    fontWeight: "bold",
+    color: "#1F3D34",
+  },
 });

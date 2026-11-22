@@ -46,7 +46,7 @@ public class ProfissionalController {
             @RequestParam(required = false) String nomeExibicao,
             @RequestParam(required = false) Profissao profissao,
             @RequestParam(required = false) Disponibilidade disponibilidade,
-            @PageableDefault(size = 9, sort = "nomeExibicao", direction = Sort.Direction.DESC) Pageable pageable) {
+            @PageableDefault(size = 9, sort = "nomeExibicao", direction = Sort.Direction.ASC) Pageable pageable) {
 
         PageResponse<ProfissionalResponseDTO> response = service.listarProfissionais(nome, nomeExibicao, profissao,
                 disponibilidade, false, pageable);
