@@ -1,0 +1,507 @@
+@baseUrl = http://localhost:8080
+
+# Legenda: [NOVO] = teste acrescentado | [AJUSTADO] = teste que foi corrigido
+
+###############################################################################
+# A) CADASTRO E CONTATO
+###############################################################################
+
+### 1. Cadastro válido com celular sem máscara (Esperado: 201 Created, resposta COMPLETA: com "nome" e "anuncioAtivo": true)
+# @name criarProfissional1
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "João Risolvere",
+  "contato": "24999998888",
+  "nomeExibicao": "João Reparos Rapidos",
+  "resumoProfissional": "Pronto para resolver pequenos reparos residenciais.",
+  "especialidade": "MANUTENCAO_RESIDENCIAL",
+  "disponibilidade": "IMEDIATA"
+}
+
+### Captura automática do ID 1 (João Risolvere)
+@id1 = {{criarProfissional1.response.body.$.id}}
+
+### 2. Cadastro válido com telefone fixo (Esperado: 201 Created)
+# @name criarProfissional2
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Mariana Stillson",
+  "contato": "2433334444",
+  "nomeExibicao": "Mari Hidráulica",
+  "resumoProfissional": "Especialista em reparos hidráulicos, desentupimento e instalação de louças.",
+  "especialidade": "ENCANADOR",
+  "disponibilidade": "AGENDAMENTO"
+}
+
+### Captura automática do ID 2 (Mariana Stillson)
+@id2 = {{criarProfissional2.response.body.$.id}}
+
+### 3. [AJUSTADO] Contato COM máscara (Esperado: 400 Bad Request, campos.contato com a mensagem de contato inválido)
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Alberto Morsa",
+  "contato": "(24) 99234-5678",
+  "nomeExibicao": "Berto da Morsa",
+  "resumoProfissional": "Fabricação e manutenção de portões automáticos, grades de proteção e estruturas metálicas sob medida.",
+  "especialidade": "SERRALHEIRO",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 3a. [AJUSTADO] Cadastro válido com contato SEM máscara (Esperado: 201 Created)
+# @name criarProfissional3
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Alberto Morsa",
+  "contato": "24992345678",
+  "nomeExibicao": "Berto da Morsa",
+  "resumoProfissional": "Fabricação e manutenção de portões automáticos, grades de proteção e estruturas metálicas sob medida.",
+  "especialidade": "SERRALHEIRO",
+  "disponibilidade": "IMEDIATA"
+}
+
+### Captura automática do ID 3 (Alberto Morsa)
+@id3 = {{criarProfissional3.response.body.$.id}}
+
+### 4. Contato inválido - inicia com 1 após DDD (Esperado: 400 Bad Request)
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Teste Digito Invalido",
+  "contato": "2412345678",
+  "nomeExibicao": "Teste Digito",
+  "resumoProfissional": "Resumo válido dentro do limite.",
+  "especialidade": "PEDREIRO",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 5. Contato inválido - quantidade insuficiente de dígitos (Esperado: 400 Bad Request)
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Teste Curto",
+  "contato": "12345",
+  "nomeExibicao": "Teste Curto",
+  "resumoProfissional": "Resumo válido dentro do limite.",
+  "especialidade": "PEDREIRO",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 5b. Falha múltipla nas validações (Esperado: 400 Bad Request, campos: nome, contato, nomeExibicao, resumoProfissional)
+# Conferir: "contato" deve trazer as mensagens de @NotBlank/@Pattern sem perder nenhuma (merge)
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "",
+  "contato": "12345",
+  "nomeExibicao": "Nome profissional extremamente longo que ultrapassa o limite máximo de cinquenta e cinco caracteres",
+  "resumoProfissional": "",
+  "especialidade": "ELETRICISTA",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 5c. [AJUSTADO] Enum inválido no corpo (Esperado: 400 Bad Request, campos.especialidade com "Valores aceitos: ...")
+# Contato corrigido para um valor válido, para o teste isolar só o erro do enum
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "ENUM INVÁLIDO",
+  "contato": "24987654321",
+  "nomeExibicao": "ENUM INVÁLIDO",
+  "resumoProfissional": "TESTE DE ENUM INVÁLIDO",
+  "especialidade": "PROFISSAO_INEXISTENTE",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 5d. [NOVO] JSON malformado, falta fechar a chave (Esperado: 400 Bad Request, "O corpo da requisição está ausente ou não é um JSON válido.")
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "JSON Quebrado",
+  "contato": "24987654321"
+
+### 5e. [NOVO] Corpo ausente (Esperado: 400 Bad Request, mesma mensagem do 5d)
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+
+###############################################################################
+# B) PADRONIZAÇÃO E NOMES
+###############################################################################
+
+### 6. Nome com espaços extras nas pontas (Esperado: 201 Created, "nome" salvo como "Maria Souza")
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "  Maria Souza  ",
+  "contato": "24977776666",
+  "nomeExibicao": "Maria Eletricista",
+  "resumoProfissional": "Instalações elétricas residenciais e manutenção de quadros.",
+  "especialidade": "ELETRICISTA",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 7. Duplicar nomeExibicao ignorando acento/caixa (Esperado: 409 Conflict, campos.nomeExibicao = "Nome profissional já está em uso.")
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Outro Profissional",
+  "contato": "24977665544",
+  "nomeExibicao": "joao reparos rapidos",
+  "resumoProfissional": "Resumo válido dentro do limite.",
+  "especialidade": "PEDREIRO",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 8. Verificação manual no H2-Console:
+# Acesse http://localhost:8080/h2-console e execute:
+# SELECT nome, nome_busca, nome_exibicao, nome_exibicao_busca, contato FROM profissionais;
+# Verifique: campos *_busca em minúsculas e sem acento; contato apenas com dígitos.
+
+
+###############################################################################
+# C) BUSCA SEM ACENTO
+###############################################################################
+# [AJUSTADO] O filtro "nome" (nome pessoal) agora existe SÓ na gestão.
+# Na rota pública o parâmetro "nome" é ignorado.
+
+### 9a. Busca por nome sem acento e minúsculo na GESTÃO (Esperado: 200 OK - encontra João Risolvere)
+GET {{baseUrl}}/gestao/profissionais?nome=joao
+
+### 9b. Busca por nome com acento e maiúsculo na GESTÃO (Esperado: 200 OK - mesmo resultado do 9a)
+GET {{baseUrl}}/gestao/profissionais?nome=JOÃO
+
+### 9c. Busca por nome com acento e minúsculo na GESTÃO (Esperado: 200 OK - mesmo resultado do 9a)
+GET {{baseUrl}}/gestao/profissionais?nome=joão
+
+### 9d. [NOVO] Rota pública com ?nome= (Esperado: 200 OK - parâmetro IGNORADO, lista todos os ativos, sem filtrar)
+GET {{baseUrl}}/profissionais?nome=zzzinexistente
+
+### 10. Busca por nomeExibicao parcial na rota pública (Esperado: 200 OK - encontra "João Reparos Rapidos")
+# Conferir: itens SEM "nome" e SEM "anuncioAtivo"; COM "contato"
+GET {{baseUrl}}/profissionais?nomeExibicao=reparos
+
+### 10b. [NOVO] Busca por nomeExibicao com acento/caixa diferente (Esperado: 200 OK - encontra "Mari Hidráulica")
+GET {{baseUrl}}/profissionais?nomeExibicao=HIDRAULICA
+
+
+###############################################################################
+# D) ANÚNCIO ATIVO / INATIVO
+###############################################################################
+
+### 11. Inativar anúncio do profissional 1 (Esperado: 204 No Content)
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/anuncio-ativo?anuncioAtivo=false
+
+### 12. Buscar profissional inativo na rota pública (Esperado: 404 Not Found, "Profissional com ID X não encontrado.")
+GET {{baseUrl}}/profissionais/{{id1}}
+
+### 13. Buscar profissional inativo na rota de gestão (Esperado: 200 OK, "anuncioAtivo": false, COM "nome")
+GET {{baseUrl}}/gestao/profissionais/{{id1}}
+
+### 14. Listar na rota pública (Esperado: 200 OK - NÃO contém o id1; itens SEM "nome" e SEM "anuncioAtivo")
+GET {{baseUrl}}/profissionais
+
+### 15. Listar na rota de gestão (Esperado: 200 OK - CONTÉM o id1; itens COM "nome" e "anuncioAtivo")
+GET {{baseUrl}}/gestao/profissionais
+
+### 16. Reativar anúncio do profissional 1 (Esperado: 204 No Content)
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/anuncio-ativo?anuncioAtivo=true
+
+### 17. Buscar profissional reativado na rota pública (Esperado: 200 OK)
+GET {{baseUrl}}/profissionais/{{id1}}
+
+### 17b. [NOVO] anuncioAtivo com valor não booleano (Esperado: 400 Bad Request, "Valor 'talvez' inválido para o parâmetro 'anuncioAtivo'.")
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/anuncio-ativo?anuncioAtivo=talvez
+
+### 17c. [NOVO] anuncio-ativo sem o parâmetro (Esperado: 400 Bad Request, "O parâmetro 'anuncioAtivo' é obrigatório.")
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/anuncio-ativo
+
+### 17d. [NOVO] anuncio-ativo com ID inexistente (Esperado: 404 Not Found)
+PATCH {{baseUrl}}/gestao/profissionais/99999/anuncio-ativo?anuncioAtivo=true
+
+
+###############################################################################
+# E) FILTROS, PAGINAÇÃO E DISPONIBILIDADE
+###############################################################################
+
+### 18. Filtrar por disponibilidade AGENDAMENTO (Esperado: 200 OK - encontra Mariana Stillson)
+GET {{baseUrl}}/profissionais?disponibilidade=AGENDAMENTO
+
+### 19. Filtrar por especialidade ELETRICISTA (Esperado: 200 OK - encontra Maria Souza)
+GET {{baseUrl}}/profissionais?especialidade=ELETRICISTA
+
+### 19b. [NOVO] Filtrar por especialidade MANUTENCAO_RESIDENCIAL (Esperado: 200 OK - encontra João)
+GET {{baseUrl}}/profissionais?especialidade=MANUTENCAO_RESIDENCIAL
+
+### 19c. [NOVO] Filtros combinados + paginação (Esperado: 200 OK - encontra João; "tamanho": 5, "pagina": 0)
+# Rodar ANTES do 20a, pois o 20a muda a disponibilidade do João para AGENDAMENTO
+GET {{baseUrl}}/profissionais?nomeExibicao=João&especialidade=MANUTENCAO_RESIDENCIAL&disponibilidade=IMEDIATA&page=0&size=5
+
+### 19d. [NOVO] Filtro de disponibilidade inválido (Esperado: 400 Bad Request, "Valores aceitos: IMEDIATA, AGENDAMENTO.")
+GET {{baseUrl}}/profissionais?disponibilidade=DISPONIVEL
+Accept: application/json
+
+### 19e. [NOVO] Filtro de especialidade inválida (Esperado: 400 Bad Request, com lista de valores aceitos)
+GET {{baseUrl}}/profissionais?especialidade=PADEIRO
+
+### 19f. [NOVO] ID não numérico (Esperado: 400 Bad Request, "Valor 'abc' inválido para o parâmetro 'id'.")
+GET {{baseUrl}}/profissionais/abc
+
+### 20a. Atualizar disponibilidade do profissional 1 para AGENDAMENTO (Esperado: 204 No Content)
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/disponibilidade?novaDisponibilidade=AGENDAMENTO
+
+### 20b. Conferir disponibilidade atualizada (Esperado: 200 OK - "disponibilidade": "AGENDAMENTO")
+GET {{baseUrl}}/profissionais/{{id1}}
+
+### 21. Enum removido/inválido (Esperado: 400 Bad Request)
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/disponibilidade?novaDisponibilidade=INDISPONIVEL
+
+### 21b. [NOVO] Disponibilidade sem o parâmetro (Esperado: 400 Bad Request, "O parâmetro 'novaDisponibilidade' é obrigatório.")
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/disponibilidade
+
+### 21c. [NOVO] Disponibilidade de ID inexistente (Esperado: 404 Not Found)
+PATCH {{baseUrl}}/gestao/profissionais/99999/disponibilidade?novaDisponibilidade=IMEDIATA
+
+
+###############################################################################
+# F) ATUALIZAÇÃO E EXCLUSÃO
+###############################################################################
+
+### 22. Atualização completa válida do profissional 3 (Esperado: 200 OK)
+PUT {{baseUrl}}/gestao/profissionais/{{id3}}
+Content-Type: application/json
+
+{
+  "nome": "Alberto Morsa",
+  "contato": "24988776655",
+  "nomeExibicao": "Berto Serralheria e Automação",
+  "resumoProfissional": "Especialista em portões automáticos, quadros elétricos e estruturas metálicas.",
+  "especialidade": "SERRALHEIRO",
+  "disponibilidade": "AGENDAMENTO"
+}
+
+### 22b. Atualizar profissional 1 mantendo seu próprio nomeExibicao (Esperado: 200 OK - sem conflito consigo mesmo)
+PUT {{baseUrl}}/gestao/profissionais/{{id1}}
+Content-Type: application/json
+
+{
+  "nome": "João Risolvere",
+  "contato": "24999998888",
+  "nomeExibicao": "João Reparos Rapidos",
+  "resumoProfissional": "Pronto para resolver pequenos reparos residenciais com agilidade.",
+  "especialidade": "MANUTENCAO_RESIDENCIAL",
+  "disponibilidade": "AGENDAMENTO"
+}
+
+### 22c. [NOVO] PUT com contato com máscara (Esperado: 400 Bad Request, campos.contato)
+PUT {{baseUrl}}/gestao/profissionais/{{id1}}
+Content-Type: application/json
+
+{
+  "nome": "João Risolvere",
+  "contato": "(24) 99999-8888",
+  "nomeExibicao": "João Reparos Rapidos",
+  "resumoProfissional": "Pronto para resolver pequenos reparos residenciais com agilidade.",
+  "especialidade": "MANUTENCAO_RESIDENCIAL",
+  "disponibilidade": "AGENDAMENTO"
+}
+
+### 22d. [NOVO] PUT com campo obrigatório ausente (Esperado: 400 Bad Request, campos.resumoProfissional etc.)
+# Confirma que o PUT exige o objeto completo
+PUT {{baseUrl}}/gestao/profissionais/{{id1}}
+Content-Type: application/json
+
+{
+  "nomeExibicao": "Só Mudei O Nome"
+}
+
+### 23. Atualizar profissional 1 usando nomeExibicao do profissional 2 (Esperado: 409 Conflict)
+PUT {{baseUrl}}/gestao/profissionais/{{id1}}
+Content-Type: application/json
+
+{
+  "nome": "João Risolvere",
+  "contato": "24999998888",
+  "nomeExibicao": "Mari Hidráulica",
+  "resumoProfissional": "Tentativa de duplicar nome profissional de outro registro.",
+  "especialidade": "ELETRICISTA",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 24a. [AJUSTADO] Preparação: inativar profissional 2 antes do PUT (Esperado: 204 No Content)
+# Rota corrigida: estava em /profissionais, agora é /gestao/profissionais
+PATCH {{baseUrl}}/gestao/profissionais/{{id2}}/anuncio-ativo?anuncioAtivo=false
+
+### 24b. Atualizar profissional 2 inativo via PUT (Esperado: 200 OK - "anuncioAtivo" continua false)
+PUT {{baseUrl}}/gestao/profissionais/{{id2}}
+Content-Type: application/json
+
+{
+  "nome": "Mariana Stillson",
+  "contato": "2433334444",
+  "nomeExibicao": "Mari Hidráulica",
+  "resumoProfissional": "Especialista em reparos hidráulicos, desentupimento e instalação de louças.",
+  "especialidade": "ENCANADOR",
+  "disponibilidade": "AGENDAMENTO"
+}
+
+### 24c. [NOVO] Reativar profissional 2 (Esperado: 204 No Content)
+PATCH {{baseUrl}}/gestao/profissionais/{{id2}}/anuncio-ativo?anuncioAtivo=true
+
+### 25a. Buscar ID inexistente na rota pública (Esperado: 404 Not Found)
+GET {{baseUrl}}/profissionais/99999
+
+### 25a-2. [NOVO] Buscar ID inexistente na gestão (Esperado: 404 Not Found)
+GET {{baseUrl}}/gestao/profissionais/99999
+
+### 25b. Atualizar ID inexistente (Esperado: 404 Not Found)
+PUT {{baseUrl}}/gestao/profissionais/99999
+Content-Type: application/json
+
+{
+  "nome": "ATT ID NA",
+  "contato": "24912345678",
+  "nomeExibicao": "NOME EXIBICAO NA",
+  "resumoProfissional": "RESUMO PROFISSIONAL NA",
+  "especialidade": "OUTROS",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 26a. Cadastro de profissional a ser excluído (Esperado: 201 Created)
+# @name criarProfissional5
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Profissional A'Ser Excluído",
+  "contato": "24999998888",
+  "nomeExibicao": "Profissional Esclusione",
+  "resumoProfissional": "Sirvo apenas para testes.",
+  "especialidade": "OUTROS",
+  "disponibilidade": "IMEDIATA"
+}
+
+### Captura automática do ID 5
+@id5 = {{criarProfissional5.response.body.$.id}}
+
+### 26b. [AJUSTADO] Excluir o profissional criado (Esperado: 204 No Content)
+# Antes estava com o ID fixo "5"; agora usa a variável capturada
+DELETE {{baseUrl}}/gestao/profissionais/{{id5}}
+
+### 26c. Verificar exclusão na gestão (Esperado: 404 Not Found)
+GET {{baseUrl}}/gestao/profissionais/{{id5}}
+
+### 26d. [NOVO] Excluir novamente o mesmo ID (Esperado: 404 Not Found)
+DELETE {{baseUrl}}/gestao/profissionais/{{id5}}
+
+### 26e. [NOVO] Excluir ID inexistente (Esperado: 404 Not Found)
+DELETE {{baseUrl}}/gestao/profissionais/99999
+
+
+###############################################################################
+# G) [NOVO] ORDENAÇÃO
+###############################################################################
+
+### 27a. Cadastrar "Álvaro" (Esperado: 201 Created)
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Álvaro Teste",
+  "contato": "24911112222",
+  "nomeExibicao": "Álvaro Pinturas",
+  "resumoProfissional": "Teste de ordenação.",
+  "especialidade": "PINTOR",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 27b. Cadastrar "bruno" em minúsculo (Esperado: 201 Created)
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Bruno Teste",
+  "contato": "24933334444",
+  "nomeExibicao": "bruno gesso",
+  "resumoProfissional": "Teste de ordenação.",
+  "especialidade": "GESSEIRO",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 27c. Cadastrar "Zé" (Esperado: 201 Created)
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+
+{
+  "nome": "Zé Teste",
+  "contato": "24955556666",
+  "nomeExibicao": "Zé Jardins",
+  "resumoProfissional": "Teste de ordenação.",
+  "especialidade": "JARDINEIRO",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 27d. Ordem padrão (Esperado: 200 OK - Álvaro antes de bruno, e bruno antes de Zé, ignorando acento/caixa)
+GET {{baseUrl}}/profissionais?size=50
+
+### 27e. Ordem decrescente (Esperado: 200 OK - ordem inversa da 27d)
+GET {{baseUrl}}/profissionais?size=50&sort=nomeExibicaoBusca,desc
+
+### 27f. Ordenar por campo não permitido (Esperado: 400 Bad Request, "Campo de ordenação inválido: 'contato'. Campos aceitos: ...")
+GET {{baseUrl}}/profissionais?sort=contato
+
+### 27g. Ordenar por campo inexistente (Esperado: 400 Bad Request, e NÃO 500)
+GET {{baseUrl}}/profissionais?sort=banana
+
+### 27h. Ordenação inválida também na gestão (Esperado: 400 Bad Request)
+GET {{baseUrl}}/gestao/profissionais?sort=banana
+
+### 27i. Gestão com ordem padrão ASC (Esperado: 200 OK - mesma ordem da 27d, agora também ASC)
+GET {{baseUrl}}/gestao/profissionais?size=50
+
+
+###############################################################################
+# H) [NOVO] ROTAS ANTIGAS (confirmar que saíram do /profissionais)
+###############################################################################
+
+### 28a. PUT na rota antiga (Esperado: 405 Method Not Allowed)
+PUT {{baseUrl}}/profissionais/{{id1}}
+Content-Type: application/json
+
+{
+  "nome": "João Risolvere",
+  "contato": "24999998888",
+  "nomeExibicao": "João Reparos Rapidos",
+  "resumoProfissional": "Teste de rota antiga.",
+  "especialidade": "MANUTENCAO_RESIDENCIAL",
+  "disponibilidade": "IMEDIATA"
+}
+
+### 28b. DELETE na rota antiga (Esperado: 405 Method Not Allowed)
+DELETE {{baseUrl}}/profissionais/{{id1}}
+
+### 28c. PATCH anuncio-ativo na rota antiga (Esperado: 404 Not Found)
+PATCH {{baseUrl}}/profissionais/{{id1}}/anuncio-ativo?anuncioAtivo=false
+
+### 28d. PATCH disponibilidade na rota antiga (Esperado: 404 Not Found)
+PATCH {{baseUrl}}/profissionais/{{id1}}/disponibilidade?novaDisponibilidade=IMEDIATA
+
+### 28e. Rota /ativo antiga na gestão (Esperado: 404 Not Found)
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/ativo?anuncioAtivo=false
+
+# ATENÇÃO: os testes 28a a 28e só devolvem 405/404 se o GlobalExceptionHandler tratar essas
+# exceções. Sem isso, o handler genérico (Exception.class) responde 500. Veja a correção na resposta.

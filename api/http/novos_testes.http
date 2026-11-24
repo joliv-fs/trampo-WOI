@@ -179,7 +179,7 @@ GET {{baseUrl}}/profissionais?nomeExibicao=reparos
 ###############################################################################
 
 ### 11. Inativar anúncio do profissional 1 (Esperado: 204 No Content)
-PATCH {{baseUrl}}/profissionais/{{id1}}/ativo?anuncioAtivo=false
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/anuncio-ativo?anuncioAtivo=false
 
 ### 12. Buscar profissional inativo na rota pública (Esperado: 404 Not Found)
 GET {{baseUrl}}/profissionais/{{id1}}
@@ -194,7 +194,7 @@ GET {{baseUrl}}/profissionais
 GET {{baseUrl}}/gestao/profissionais
 
 ### 16. Reativar anúncio do profissional 1 (Esperado: 204 No Content)
-PATCH {{baseUrl}}/profissionais/{{id1}}/ativo?anuncioAtivo=true
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/anuncio-ativo?anuncioAtivo=true
 
 ### 17. Buscar profissional reativado na rota pública (Esperado: 200 OK)
 GET {{baseUrl}}/profissionais/{{id1}}
@@ -211,13 +211,13 @@ GET {{baseUrl}}/profissionais?disponibilidade=AGENDAMENTO
 GET {{baseUrl}}/profissionais?especialidade=ELETRICISTA
 
 ### 20a. Atualizar disponibilidade do profissional 1 para AGENDAMENTO (Esperado: 204 No Content)
-PATCH {{baseUrl}}/profissionais/{{id1}}/disponibilidade?novaDisponibilidade=AGENDAMENTO
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/disponibilidade?novaDisponibilidade=AGENDAMENTO
 
 ### 20b. Conferir disponibilidade atualizada (Esperado: 200 OK - disponibilidade: "AGENDAMENTO")
 GET {{baseUrl}}/profissionais/{{id1}}
 
 ### 21. Tentar atualizar com enum removido/inválido (Esperado: 400 Bad Request)
-PATCH {{baseUrl}}/profissionais/{{id1}}/disponibilidade?novaDisponibilidade=INDISPONIVEL
+PATCH {{baseUrl}}/gestao/profissionais/{{id1}}/disponibilidade?novaDisponibilidade=INDISPONIVEL
 
 
 ###############################################################################
@@ -225,7 +225,7 @@ PATCH {{baseUrl}}/profissionais/{{id1}}/disponibilidade?novaDisponibilidade=INDI
 ###############################################################################
 
 ### 22. Atualização completa válida do profissional 3 (Alberto Morsa) (Esperado: 200 OK)
-PUT {{baseUrl}}/profissionais/{{id3}}
+PUT {{baseUrl}}/gestao/profissionais/{{id3}}
 Content-Type: application/json
 
 {
@@ -238,7 +238,7 @@ Content-Type: application/json
 }
 
 ### 22b. Atualizar profissional 1 mantendo seu próprio nomeExibicao (Esperado: 200 OK - não dá conflito consigo mesmo)
-PUT {{baseUrl}}/profissionais/{{id1}}
+PUT {{baseUrl}}/gestao/profissionais/{{id1}}
 Content-Type: application/json
 
 {
@@ -251,7 +251,7 @@ Content-Type: application/json
 }
 
 ### 23. Atualizar profissional 1 usando nomeExibicao do profissional 2 ("Mari Hidráulica") (Esperado: 409 Conflict)
-PUT {{baseUrl}}/profissionais/{{id1}}
+PUT {{baseUrl}}/gestao/profissionais/{{id1}}
 Content-Type: application/json
 
 {
@@ -264,10 +264,10 @@ Content-Type: application/json
 }
 
 ### 24a. Preparação: Inativar profissional 2 antes do PUT (Esperado: 204 No Content)
-PATCH {{baseUrl}}/profissionais/{{id2}}/ativo?anuncioAtivo=false
+PATCH {{baseUrl}}/profissionais/{{id2}}/anuncio-ativo?anuncioAtivo=false
 
 ### 24b. Atualizar profissional 2 inativo via PUT (Esperado: 200 OK - "anuncioAtivo" continua false)
-PUT {{baseUrl}}/profissionais/{{id2}}
+PUT {{baseUrl}}/gestao/profissionais/{{id2}}
 Content-Type: application/json
 
 {
@@ -283,7 +283,7 @@ Content-Type: application/json
 GET {{baseUrl}}/profissionais/99999
 
 ### 25b. Atualizar ID inexistente (Esperado: 404 Not Found)
-PUT {{baseUrl}}/profissionais/99999
+PUT {{baseUrl}}/gestao/profissionais/99999
 Content-Type: application/json
 
 {
@@ -313,7 +313,7 @@ Content-Type: application/json
 @id5 = {{criarProfissional5.response.body.$.id}}
 
 ### 26b. Excluir profissional 5 (Esperado: 204 No Content)
-DELETE {{baseUrl}}/profissionais/5
+DELETE {{baseUrl}}/gestao/profissionais/5
 
 ### 26c. Verificar exclusão na rota de gestão (Esperado: 404 Not Found)
 GET {{baseUrl}}/gestao/profissionais/5
