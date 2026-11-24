@@ -14,7 +14,7 @@ Content-Type: application/json
   "contato": "24999998888",
   "nomeExibicao": "João Reparos Rapidos",
   "resumoProfissional": "Pronto para resolver pequenos reparos residenciais.",
-  "profissao": "MANUTENCAO_RESIDENCIAL",
+  "especialidade": "MANUTENCAO_RESIDENCIAL",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -31,7 +31,7 @@ Content-Type: application/json
   "contato": "2433334444",
   "nomeExibicao": "Mari Hidráulica",
   "resumoProfissional": "Especialista em reparos hidráulicos, desentupimento e instalação de louças.",
-  "profissao": "ENCANADOR",
+  "especialidade": "ENCANADOR",
   "disponibilidade": "AGENDAMENTO"
 }
 
@@ -47,7 +47,7 @@ Content-Type: application/json
   "contato": "(24) 99234-5678",
   "nomeExibicao": "Berto da Morsa",
   "resumoProfissional": "Fabricação e manutenção de portões automáticos, grades de proteção e estruturas metálicas sob medida.",
-  "profissao": "SERRALHEIRO",
+  "especialidade": "SERRALHEIRO",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -61,7 +61,7 @@ Content-Type: application/json
   "contato": "24992345678",
   "nomeExibicao": "Berto da Morsa",
   "resumoProfissional": "Fabricação e manutenção de portões automáticos, grades de proteção e estruturas metálicas sob medida.",
-  "profissao": "SERRALHEIRO",
+  "especialidade": "SERRALHEIRO",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -77,7 +77,7 @@ Content-Type: application/json
   "contato": "2412345678",
   "nomeExibicao": "Teste Digito",
   "resumoProfissional": "Resumo válido dentro do limite.",
-  "profissao": "PEDREIRO",
+  "especialidade": "PEDREIRO",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -90,7 +90,7 @@ Content-Type: application/json
   "contato": "12345",
   "nomeExibicao": "Teste Curto",
   "resumoProfissional": "Resumo válido dentro do limite.",
-  "profissao": "PEDREIRO",
+  "especialidade": "PEDREIRO",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -103,7 +103,7 @@ Content-Type: application/json
   "contato": "12345",
   "nomeExibicao": "Nome profissional extremamente longo que ultrapassa o limite máximo de cinquenta e cinco caracteres",
   "resumoProfissional": "",
-  "profissao": "ELETRICISTA",
+  "especialidade": "ELETRICISTA",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -116,7 +116,7 @@ Content-Type: application/json
   "contato": "(24) 98765-4321",
   "nomeExibicao": "ENUM INVÁLIDO",
   "resumoProfissional": "TESTE DE ENUM INVÁLIDO",
-  "profissao": "PROFISSAO_INEXISTENTE",
+  "especialidade": "PROFISSAO_INEXISTENTE",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -134,7 +134,7 @@ Content-Type: application/json
   "contato": "24977776666",
   "nomeExibicao": "Maria Eletricista",
   "resumoProfissional": "Instalações elétricas residenciais e manutenção de quadros.",
-  "profissao": "ELETRICISTA",
+  "especialidade": "ELETRICISTA",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -147,7 +147,7 @@ Content-Type: application/json
   "contato": "24977665544",
   "nomeExibicao": "joao reparos rapidos",
   "resumoProfissional": "Resumo válido dentro do limite.",
-  "profissao": "PEDREIRO",
+  "especialidade": "PEDREIRO",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -208,7 +208,7 @@ GET {{baseUrl}}/profissionais/{{id1}}
 GET {{baseUrl}}/profissionais?disponibilidade=AGENDAMENTO
 
 ### 19. Filtrar por profissão ELETRICISTA (Esperado: 200 OK - encontra Maria Souza)
-GET {{baseUrl}}/profissionais?profissao=ELETRICISTA
+GET {{baseUrl}}/profissionais?especialidade=ELETRICISTA
 
 ### 20a. Atualizar disponibilidade do profissional 1 para AGENDAMENTO (Esperado: 204 No Content)
 PATCH {{baseUrl}}/profissionais/{{id1}}/disponibilidade?novaDisponibilidade=AGENDAMENTO
@@ -233,7 +233,7 @@ Content-Type: application/json
   "contato": "24988776655",
   "nomeExibicao": "Berto Serralheria e Automação",
   "resumoProfissional": "Especialista em portões automáticos, quadros elétricos e estruturas metálicas.",
-  "profissao": "SERRALHEIRO",
+  "especialidade": "SERRALHEIRO",
   "disponibilidade": "AGENDAMENTO"
 }
 
@@ -246,7 +246,7 @@ Content-Type: application/json
   "contato": "24999998888",
   "nomeExibicao": "João Reparos Rapidos",
   "resumoProfissional": "Pronto para resolver pequenos reparos residenciais com agilidade.",
-  "profissao": "MANUTENCAO_RESIDENCIAL",
+  "especialidade": "MANUTENCAO_RESIDENCIAL",
   "disponibilidade": "AGENDAMENTO"
 }
 
@@ -259,7 +259,7 @@ Content-Type: application/json
   "contato": "24999998888",
   "nomeExibicao": "Mari Hidráulica",
   "resumoProfissional": "Tentativa de duplicar nome profissional de outro registro.",
-  "profissao": "ELETRICISTA",
+  "especialidade": "ELETRICISTA",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -275,7 +275,7 @@ Content-Type: application/json
   "contato": "2433334444",
   "nomeExibicao": "Mari Hidráulica",
   "resumoProfissional": "Especialista em reparos hidráulicos, desentupimento e instalação de louças.",
-  "profissao": "ENCANADOR",
+  "especialidade": "ENCANADOR",
   "disponibilidade": "AGENDAMENTO"
 }
 
@@ -288,10 +288,10 @@ Content-Type: application/json
 
 {
   "nome": "ATT ID NA",
-  "contato": "2491234-5678",
+  "contato": "24912345678",
   "nomeExibicao": "NOME EXIBICAO NA",
   "resumoProfissional": "RESUMO PROFISSIONAL NA",
-  "profissao": "OUTROS",
+  "especialidade": "OUTROS",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -305,7 +305,7 @@ Content-Type: application/json
   "contato": "24999998888",
   "nomeExibicao": "Profissional Esclusione",
   "resumoProfissional": "Sirvo apenas para testes.",
-  "profissao": "OUTROS",
+  "especialidade": "OUTROS",
   "disponibilidade": "IMEDIATA"
 }
 

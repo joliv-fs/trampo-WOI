@@ -3,15 +3,15 @@ package br.com.trampo.api.dto;
 import br.com.trampo.api.model.Profissional;
 
 import br.com.trampo.api.model.Disponibilidade;
-import br.com.trampo.api.model.Profissao;
+import br.com.trampo.api.model.Especialidade;
 
 public record ProfissionalResponseDTO(Long id,
         String nome,
         String contato,
         String nomeExibicao,
         String resumoProfissional,
-        Profissao profissao,
-        String profissaoDescricao,
+        Especialidade especialidade,
+        String especialidadeDescricao,
         Disponibilidade disponibilidade,
         String disponibilidadeDescricao,
         boolean anuncioAtivo) {
@@ -22,8 +22,8 @@ public record ProfissionalResponseDTO(Long id,
                 profissional.getContato(),
                 profissional.getNomeExibicao(),
                 profissional.getResumoProfissional(),
-                profissional.getProfissao(),
-                profissional.getProfissao().getDescricao(),
+                profissional.getEspecialidade(),
+                profissional.getEspecialidade().getDescricao(),
                 profissional.getDisponibilidade(),
                 profissional.getDisponibilidade().getDescricao(),
                 profissional.isAnuncioAtivo());

@@ -12,7 +12,7 @@ import org.springframework.data.domain.Pageable;
 
 import br.com.trampo.api.model.Disponibilidade;
 // import br.com.trampo.api.model.Disponibilidade;
-import br.com.trampo.api.model.Profissao;
+import br.com.trampo.api.model.Especialidade;
 import br.com.trampo.api.model.Profissional;
 
 public interface ProfissionalRepository extends JpaRepository<Profissional, Long> {
@@ -25,29 +25,32 @@ public interface ProfissionalRepository extends JpaRepository<Profissional, Long
                         SELECT p FROM Profissional p
                         WHERE (:nome IS NULL OR p.nomeBusca LIKE CONCAT('%', :nome, '%'))
                         AND (:nomeExibicao IS NULL OR p.nomeExibicaoBusca LIKE CONCAT('%', :nomeExibicao, '%'))
-                        AND (:profissao IS NULL OR p.profissao = :profissao)
+                        AND (:especialidade IS NULL OR p.especialidade = :especialidade)
                         AND (:incluirInativos = true OR p.anuncioAtivo = true)
                         AND (:disponibilidade IS NULL OR p.disponibilidade  = :disponibilidade)
                         """)
         Page<Profissional> buscarComFiltros(
                         @Param("nome") String nome,
                         @Param("nomeExibicao") String nomeExibicao,
-                        @Param("profissao") Profissao profissao,
+                        @Param("especialidade") Especialidade especialidade,
                         @Param("disponibilidade") Disponibilidade disponibilidade,
                         @Param("incluirInativos") boolean incluirInativos,
                         Pageable pageable);
 
         // VERSÕES ANTIGAS
-        // List<Profissional> findByProfissao(Profissao profissao);
-        // Page<Profissional> findByProfissao(Profissao profissao, Pageable pageable);
+        // List<Profissional> findByEspecialidade(Especialidade especialidade);
+        // Page<Profissional> findByEspecialidade(Especialidade especialidade, Pageable
+        // pageable);
 
         // List<Profissional> findByDisponibilidade(Disponibilidade disponibilidade);
         // Page<Profissional> findByDisponibilidade(Disponibilidade disponibilidade,
         // Pageable pageable);
 
-        // List<Profissional> findByProfissaoAndDisponibilidade(Profissao profissao,
+        // List<Profissional> findByEspecialidadeAndDisponibilidade(Especialidade
+        // especialidade,
         // Disponibilidade disponibilidade);
-        // Page<Profissional> findByProfissaoAndDisponibilidade(Profissao profissao,
+        // Page<Profissional> findByEspecialidadeAndDisponibilidade(Especialidade
+        // especialidade,
         // Disponibilidade disponibilidade, Pageable pageable);
 
         // Optional<Profissional> findByNomeExibicao(String nomeExibicao);

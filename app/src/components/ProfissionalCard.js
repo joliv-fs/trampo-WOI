@@ -1,4 +1,4 @@
-import React from "react";
+// import React from "react";
 import {
   View,
   Text,
@@ -7,7 +7,7 @@ import {
   StyleSheet,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { VERDE_LIMAO, ROSA_CLARO, TEXTO_ESCURO } from "./cores";
+import { VERDE_LIMAO, TEXTO_ESCURO } from "./cores";
 
 export default function ProfissionalCard({ profissional }) {
   function abrirWhatsApp() {
@@ -24,7 +24,7 @@ export default function ProfissionalCard({ profissional }) {
         <View style={{ flex: 1 }}>
           <Text style={styles.cardNome}>{profissional.nomeExibicao}</Text>
           <Text style={styles.cardEspecialidade}>
-            {profissional.profissaoDescricao}
+            {profissional.especialidadeDescricao}
           </Text>
         </View>
 

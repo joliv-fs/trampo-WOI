@@ -24,7 +24,7 @@ public class ProfissionalMapper {
         profissional.setContato(limparContato(dto.contato()));
         profissional.setNomeExibicao(TextoUtil.limpar(dto.nomeExibicao()));
         profissional.setResumoProfissional(TextoUtil.limpar(dto.resumoProfissional()));
-        profissional.setProfissao(dto.profissao());
+        profissional.setEspecialidade(dto.especialidade());
         profissional.setDisponibilidade(dto.disponibilidade());
         return profissional;
     }
@@ -33,7 +33,8 @@ public class ProfissionalMapper {
         if (profissional == null)
             return null;
 
-        String profissaoDescricao = profissional.getProfissao() != null ? profissional.getProfissao().getDescricao()
+        String especialidadeDescricao = profissional.getEspecialidade() != null
+                ? profissional.getEspecialidade().getDescricao()
                 : null;
         String disponibilidadeDescricao = profissional.getDisponibilidade() != null
                 ? profissional.getDisponibilidade().getDescricao()
@@ -45,8 +46,8 @@ public class ProfissionalMapper {
                 profissional.getContato(),
                 profissional.getNomeExibicao(),
                 profissional.getResumoProfissional(),
-                profissional.getProfissao(),
-                profissaoDescricao,
+                profissional.getEspecialidade(),
+                especialidadeDescricao,
                 profissional.getDisponibilidade(),
                 disponibilidadeDescricao,
                 profissional.isAnuncioAtivo());
@@ -68,8 +69,8 @@ public class ProfissionalMapper {
         if (dto.resumoProfissional() != null && !dto.resumoProfissional().isBlank()) {
             profissional.setResumoProfissional(TextoUtil.limpar(dto.resumoProfissional()));
         }
-        if (dto.profissao() != null) {
-            profissional.setProfissao(dto.profissao());
+        if (dto.especialidade() != null) {
+            profissional.setEspecialidade(dto.especialidade());
         }
         if (dto.disponibilidade() != null) {
             profissional.setDisponibilidade(dto.disponibilidade());

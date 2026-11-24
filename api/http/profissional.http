@@ -14,7 +14,7 @@ Content-Type: application/json
     "contato": "24999998888",
     "nomeExibicao": "João Reparos Rapidos",
     "resumoProfissional": "Pronto para resolver pequenos reparos residenciais.",
-    "profissao": "MANUTENCAO_RESIDENCIAL",
+    "especialidade": "MANUTENCAO_RESIDENCIAL",
     "disponibilidade": "IMEDIATA"
 }
 
@@ -27,7 +27,7 @@ Content-Type: application/json
   "contato": "(24) 98811-2233",
   "nomeExibicao": "Mari Hidráulica",
   "resumoProfissional": "Especialista em reparos hidráulicos, desentupimento e instalação de louças.",
-  "profissao": "ENCANADOR",
+  "especialidade": "ENCANADOR",
   "disponibilidade": "AGENDAMENTO"
 }
 
@@ -40,7 +40,7 @@ Content-Type: application/json
   "contato": "(24) 99234-5678",
   "nomeExibicao": "Berto da Morsa",
   "resumoProfissional": "Fabricação e manutenção de portões automáticos, grades de proteção e estruturas metálicas sob medida.",
-  "profissao": "SERRALHEIRO",
+  "especialidade": "SERRALHEIRO",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -55,7 +55,7 @@ Content-Type: application/json
   "contato": "(24) 97766-5544",
   "nomeExibicao": "João Reparos Rapidos",
   "resumoProfissional": "Resumo válido dentro do limite.",
-  "profissao": "PEDREIRO",
+  "especialidade": "PEDREIRO",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -68,7 +68,7 @@ Content-Type: application/json
   "contato": "12345",
   "nomeExibicao": "Nome profissional extremamente longo que ultrapassa o limite máximo de cinquenta e cinco caracteres",
   "resumoProfissional": "",
-  "profissao": "ELETRICISTA",
+  "especialidade": "ELETRICISTA",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -81,7 +81,7 @@ Content-Type: application/json
   "contato": "(24) 98765-4321",
   "nomeExibicao": "ENUM INVÁLIDO",
   "resumoProfissional": "TESTE DE ENUM INVÁLIDO",
-  "profissao": "PROFISSAO_INEXISTENTE",
+  "especialidade": "PROFISSAO_INEXISTENTE",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -94,10 +94,10 @@ Content-Type: application/json
 GET {{baseUrl}}
 
 ### [200 OK] Caminho Feliz - Listagem com filtros e paginação
-GET {{baseUrl}}?nomeExibicao=João&profissao=MANUTENCAO_RESIDENCIAL&disponibilidade=IMEDIATA&page=0&size=5
+GET {{baseUrl}}?nomeExibicao=João&especialidade=MANUTENCAO_RESIDENCIAL&disponibilidade=IMEDIATA&page=0&size=5
 
 ### [200 OK] Caminho Feliz - BUSCAR por enum
-GET {{baseUrl}}?profissao=MANUTENCAO_RESIDENCIAL
+GET {{baseUrl}}?especialidade=MANUTENCAO_RESIDENCIAL
 
 ### [400 Bad Request] Erro - Filtro de disponibilidade inválido
 GET {{baseUrl}}?disponibilidade=DISPONIVEL
@@ -131,7 +131,7 @@ Content-Type: application/json
   "contato": "24 98877-6655",
   "nomeExibicao": "Berto Serralheria e Automação",
   "resumoProfissional": "Especialista em portões automáticos, quadros elétricos e estruturas metálicas.",
-  "profissao": "SERRALHEIRO",
+  "especialidade": "SERRALHEIRO",
   "disponibilidade": "AGENDAMENTO"
 }
 
@@ -144,7 +144,7 @@ Content-Type: application/json
   "contato": "24999998888",
   "nomeExibicao": "Mari Hidráulica",
   "resumoProfissional": "Tentativa de duplicar nome profissional de outro registro.",
-  "profissao": "ELETRICISTA",
+  "especialidade": "ELETRICISTA",
   "disponibilidade": "IMEDIATA"
 }
 
@@ -157,7 +157,7 @@ Content-Type: application/json
   "contato": "(24) 91234-5678",
   "nomeExibicao": "NOME EXIBICAO NA",
   "resumoProfissional": "RESUMO PROFISSIONAL NA",
-  "profissao": "OUTROS",
+  "especialidade": "OUTROS",
   "disponibilidade": "IMEDIATA"
 }
 

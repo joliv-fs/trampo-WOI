@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public enum Profissao {
+public enum Especialidade {
     AR_CONDICIONADO("Técnico de Ar-Condicionado"),
     AUTOMACAO_RESIDENCIAL("Automação Residencial"),
     CARPINTEIRO("Carpinteiro"),

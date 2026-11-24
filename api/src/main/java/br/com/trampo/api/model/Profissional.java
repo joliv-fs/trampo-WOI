@@ -36,7 +36,7 @@ public class Profissional {
     private String contato;
 
     @Setter
-    @Column(nullable = false, unique = true, length = 55)
+    @Column(nullable = false, length = 55)
     private String nomeExibicao;
 
     @Setter
@@ -46,7 +46,7 @@ public class Profissional {
     @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Profissao profissao;
+    private Especialidade especialidade;
 
     @Setter
     @Enumerated(EnumType.STRING)
@@ -61,7 +61,7 @@ public class Profissional {
     @Column(length = 100)
     private String nomeBusca;
 
-    @Column(length = 55)
+    @Column(length = 55, unique = true)
     private String nomeExibicaoBusca;
 
     @PrePersist

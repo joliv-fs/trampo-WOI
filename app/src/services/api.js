@@ -56,14 +56,22 @@ const FILTROS_PADRAO = { page: 0, size: 9, sort: "nomeExibicao, asc" };
 
 // MÉTODOS PÚBLICOS
 export function listarProfissionais(filtros = {}) {
-  const { nome, nomeExibicao, profissao, disponibilidade, page, size, sort } = {
+  const {
+    nome,
+    nomeExibicao,
+    especialidade,
+    disponibilidade,
+    page,
+    size,
+    sort,
+  } = {
     ...FILTROS_PADRAO,
     ...filtros,
   };
   const query = montarQuery({
     nome,
     nomeExibicao,
-    profissao,
+    especialidade,
     disponibilidade,
     page,
     size,
@@ -108,14 +116,22 @@ export function alterarAnuncioAtivo(id, anuncioAtivo) {
 // MÉTODOS GESTÃO
 
 export function listarProfissionaisGestao(filtros = {}) {
-  const { nome, nomeExibicao, profissao, disponibilidade, page, size, sort } = {
+  const {
+    nome,
+    nomeExibicao,
+    especialidade,
+    disponibilidade,
+    page,
+    size,
+    sort,
+  } = {
     ...FILTROS_PADRAO,
     ...filtros,
   };
   const query = montarQuery({
     nome,
     nomeExibicao,
-    profissao,
+    especialidade,
     disponibilidade,
     page,
     size,

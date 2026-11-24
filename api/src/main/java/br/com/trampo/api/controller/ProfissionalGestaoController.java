@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import br.com.trampo.api.dto.PageResponse;
 import br.com.trampo.api.dto.ProfissionalResponseDTO;
 import br.com.trampo.api.model.Disponibilidade;
-import br.com.trampo.api.model.Profissao;
+import br.com.trampo.api.model.Especialidade;
 import br.com.trampo.api.service.ProfissionalService;
 import lombok.RequiredArgsConstructor;
 
@@ -28,11 +28,11 @@ public class ProfissionalGestaoController {
     public ResponseEntity<PageResponse<ProfissionalResponseDTO>> listarParaGestao(
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) String nomeExibicao,
-            @RequestParam(required = false) Profissao profissao,
+            @RequestParam(required = false) Especialidade especialidade,
             @RequestParam(required = false) Disponibilidade disponibilidade,
             @PageableDefault(size = 9, sort = "nomeExibicao", direction = Sort.Direction.DESC) Pageable pageable) {
         return ResponseEntity
-                .ok(service.listarProfissionais(nome, nomeExibicao, profissao, disponibilidade, true, pageable));
+                .ok(service.listarProfissionais(nome, nomeExibicao, especialidade, disponibilidade, true, pageable));
     }
 
     @GetMapping("/{id}")

@@ -1,7 +1,8 @@
 package br.com.trampo.api.service;
 
-import br.com.trampo.api.controller.ProfissionalController;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -12,10 +13,11 @@ import br.com.trampo.api.dto.PageResponse;
 import br.com.trampo.api.dto.ProfissionalRequestDTO;
 import br.com.trampo.api.dto.ProfissionalResponseDTO;
 import br.com.trampo.api.exception.ConflictException;
-import br.com.trampo.api.exception.RecursoNaoEncontradoException;
+import br.com.trampo.api.exception.RequisicaoInvalidaException;
+import br.com.trampo.api.exception.ResourceNotFoundException;
 import br.com.trampo.api.mappers.ProfissionalMapper;
 import br.com.trampo.api.model.Disponibilidade;
-import br.com.trampo.api.model.Profissao;
+import br.com.trampo.api.model.Especialidade;
 import br.com.trampo.api.model.Profissional;
 import br.com.trampo.api.repository.ProfissionalRepository;
 import br.com.trampo.api.util.TextoUtil;
@@ -34,51 +36,42 @@ public class ProfissionalService {
     }
 
     private Profissional buscarEntidade(Long id) {
-        return repository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException(
+        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(
                 "Não foi possível encontrar o profissional associado ao ID: " + id));
     }
 
-    // private PageResponse<ProfissionalResponseDTO> listarTodos(String nome, String
-    // nomeExibicao, Profissao profissao,
-    // Disponibilidade disponibilidade, Pageable pageable, boolean
-    // incluirIndisponiveis) {
+    private String mensagemNaoEncontrada(Long id) {
+        return "Profissional com ID " + id + " não encontrado.";
+    }
 
-    // Page<Profissional> pagina = repository.buscarComFiltros(vazioParaNulo(nome),
-    // vazioParaNulo(nomeExibicao),
-    // profissao, disponibilidade, incluirIndisponiveis, pageable);
+    private static final Set<String> CAMPOS_ORDENAVEIS = Set.of("id", "nomeExibicao", "especialidade",
+            "disponibilidade");
 
-    // List<ProfissionalResponseDTO> conteudo =
-    // pagina.getContent().stream().map(mapper::toResponse).toList();
+    private void validarOrdenacao(Pageable pageable) {
+        pageable.getSort().forEach(ordem -> {
+            if (!CAMPOS_ORDENAVEIS.contains(ordem.getProperty())) {
+                throw new RequisicaoInvalidaException("Campo de ordenação inválido: '" + ordem.getProperty()
+                        + "Campos aceitos: " + String.join(", ", new TreeSet<>(CAMPOS_ORDENAVEIS)) + ".");
+            }
+        });
+    }
 
-    // return PageResponse.de(pagina, conteudo);
-
-    // }
+    private ConflictException conflitoNomeExibicao() {
+        return new ConflictException("Nome profissional já está em uso.", "nomeExibicao");
+    }
 
     // CRUD
 
     @Transactional
     public ProfissionalResponseDTO cadastrarProfissional(ProfissionalRequestDTO dto) {
         if (repository.existsByNomeExibicaoBusca(TextoUtil.paraBusca(dto.nomeExibicao()))) {
-            throw new ConflictException("Nome de exibição já está em uso.");
+            throw conflitoNomeExibicao();
         }
 
         Profissional novoProfissionalSalvo = repository.save(mapper.toEntity(dto));
 
         return mapper.toResponse(novoProfissionalSalvo);
     }
-
-    // @Transactional(readOnly = true)
-    // public ProfissionalResponseDTO buscarPorId(Long id) {
-    // Profissional profissional = buscarEntidade(id);
-
-    // if (profissional.getDisponibilidade() == Disponibilidade.INDISPONIVEL) {
-    // throw new RecursoNaoEncontradoException(
-    // "Não foi possível encontrar o profissional associado ao ID: " + id);
-    // }
-
-    // return mapper.toResponse(profissional);
-
-    // }
 
     @Transactional
     public ProfissionalResponseDTO atualizarProfissional(Long id, ProfissionalRequestDTO dto) {
@@ -96,33 +89,29 @@ public class ProfissionalService {
 
     @Transactional
     public void deletarProfissional(Long id) {
-        Profissional profissional = buscarEntidade(id);
-
-        repository.delete(profissional);
+        repository.delete(buscarEntidade(id));
     }
 
     @Transactional
     public void alterarDisponibilidade(Long id, Disponibilidade novaDisponibilidade) {
-        Profissional profissional = buscarEntidade(id);
-
-        profissional.setDisponibilidade(novaDisponibilidade);
+        buscarEntidade(id).setDisponibilidade(novaDisponibilidade);
     }
 
     @Transactional
     public void alterarAnuncioAtivo(Long id, boolean anuncioAtivo) {
-        Profissional profissional = buscarEntidade(id);
-
-        profissional.setAnuncioAtivo(anuncioAtivo);
+        buscarEntidade(id).setAnuncioAtivo(anuncioAtivo);
     }
 
     // MÉTODOS PÚBLICOS (usuário final)
 
     @Transactional(readOnly = true)
     public PageResponse<ProfissionalResponseDTO> listarProfissionais(String nome, String nomeExibicao,
-            Profissao profissao, Disponibilidade disponibilidade, boolean incluirInativos, Pageable pageable) {
+            Especialidade especialidade, Disponibilidade disponibilidade, boolean incluirInativos, Pageable pageable) {
+
+        validarOrdenacao(pageable);
 
         Page<Profissional> pagina = repository.buscarComFiltros(vazioParaNulo(nome), vazioParaNulo(nomeExibicao),
-                profissao, disponibilidade, incluirInativos, pageable);
+                especialidade, disponibilidade, incluirInativos, pageable);
 
         List<ProfissionalResponseDTO> conteudo = pagina.getContent().stream().map(mapper::toResponse).toList();
 
@@ -135,35 +124,10 @@ public class ProfissionalService {
         Profissional profissional = buscarEntidade(id);
 
         if (!incluirInativos && !profissional.isAnuncioAtivo()) {
-            throw new RecursoNaoEncontradoException("Não foi possível encontrar o profissional associado ao ID: " + id);
+            throw new ResourceNotFoundException(mensagemNaoEncontrada(id));
 
         }
         return mapper.toResponse(profissional);
     }
-
-    // public Page<Profissional> buscarComFiltros(
-    // String nome,
-    // String nomeExibicao,
-    // Profissao profissao,
-    // Disponibilidade disponibilidade,
-    // Pageable pageable) {
-    // return repository.buscarComFiltros(nome, nomeExibicao, profissao,
-    // disponibilidade, pageable);
-    // }
-
-    // MÉTODOS GESTÃO (painel do profissional e devs)
-
-    // @Transactional(readOnly = true)
-    // public PageResponse<ProfissionalResponseDTO> listarParaGestao(String nome,
-    // String nomeExibicao, Profissao profissao,
-    // Disponibilidade disponibilidade, Pageable pageable) {
-    // return listarTodos(nome, nomeExibicao, profissao, disponibilidade, pageable,
-    // true);
-    // }
-
-    // @Transactional(readOnly = true)
-    // public ProfissionalResponseDTO buscarPorIdParaGestao(Long id) {
-    // return mapper.toResponse(buscarEntidade(id));
-    // }
 
 }

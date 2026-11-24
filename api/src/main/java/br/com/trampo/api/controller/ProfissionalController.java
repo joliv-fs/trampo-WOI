@@ -20,7 +20,7 @@ import br.com.trampo.api.dto.PageResponse;
 import br.com.trampo.api.dto.ProfissionalRequestDTO;
 import br.com.trampo.api.dto.ProfissionalResponseDTO;
 import br.com.trampo.api.model.Disponibilidade;
-import br.com.trampo.api.model.Profissao;
+import br.com.trampo.api.model.Especialidade;
 import br.com.trampo.api.service.ProfissionalService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -44,11 +44,11 @@ public class ProfissionalController {
     public ResponseEntity<PageResponse<ProfissionalResponseDTO>> listarProfissionais(
             @RequestParam(required = false) String nome,
             @RequestParam(required = false) String nomeExibicao,
-            @RequestParam(required = false) Profissao profissao,
+            @RequestParam(required = false) Especialidade especialidade,
             @RequestParam(required = false) Disponibilidade disponibilidade,
             @PageableDefault(size = 9, sort = "nomeExibicao", direction = Sort.Direction.ASC) Pageable pageable) {
 
-        PageResponse<ProfissionalResponseDTO> response = service.listarProfissionais(nome, nomeExibicao, profissao,
+        PageResponse<ProfissionalResponseDTO> response = service.listarProfissionais(nome, nomeExibicao, especialidade,
                 disponibilidade, false, pageable);
 
         return ResponseEntity.ok(response);
