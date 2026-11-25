@@ -1,0 +1,10 @@
+export const VERDE_ESCURO = "#2F5D50";
+export const VERDE_LIMAO = "#C8F060";
+export const FUNDO = "#FFF5F0";
+export const ROSA_CLARO = "#F8E3DA";
+export const TEXTO_ESCURO = "#1F3D34";
+export const ERRO = "#B3261E";
+export const BRANCO = "#FFFFFF";
+export const TEXTO = "#1F1F1F";
+export const TEXTO_SECUNDARIO = "#555555";
+export const TEXTO_SUAVE = "#888888";
