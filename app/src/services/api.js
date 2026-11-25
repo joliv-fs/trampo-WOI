@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:8080";
+import { API_URL } from "../config";
+import { somenteDigitos } from "../utils/texto";
 
 export class ErroApi extends Error {
   constructor(status, mensagem, campos = {}) {
@@ -47,15 +48,7 @@ function montarQuery(params) {
   return query.toString();
 }
 
-function prepararDados(dados) {
-  return { ...dados, contato: somenteDigitos(dados.contato) };
-}
-
-// alterar tamanho talvez? conferir ordem de exibicao aqui
-const FILTROS_PADRAO = { page: 0, size: 9, sort: "nomeExibicao, asc" };
-
-// MÉTODOS PÚBLICOS
-export function listarProfissionais(filtros = {}) {
+function montarQueryListagem(filtros) {
   const {
     nome,
     nomeExibicao,
@@ -68,7 +61,8 @@ export function listarProfissionais(filtros = {}) {
     ...FILTROS_PADRAO,
     ...filtros,
   };
-  const query = montarQuery({
+
+  return montarQuery({
     nome,
     nomeExibicao,
     especialidade,
@@ -77,7 +71,18 @@ export function listarProfissionais(filtros = {}) {
     size,
     sort,
   });
-  return requisitar(`/profissionais?${query}`);
+}
+
+function prepararDados(dados) {
+  return { ...dados, contato: somenteDigitos(dados.contato) };
+}
+
+// alterar tamanho aqui talvez?
+const FILTROS_PADRAO = { page: 0, size: 9 };
+
+// MÉTODOS PÚBLICOS
+export function listarProfissionais(filtros = {}) {
+  return requisitar(`/profissionais?${montarQueryListagem(filtros)}`);
 }
 
 //verificar se permanece esse método ... qual chance de um usuário final procura pelo id do profissional?
@@ -93,8 +98,18 @@ export function cadastrarProfissional(dados) {
   });
 }
 
+// MÉTODOS GESTÃO
+
+export function listarProfissionaisGestao(filtros = {}) {
+  return requisitar(`/gestao/profissionais?${montarQueryListagem(filtros)}`);
+}
+
+export function buscarProfissionalGestaoPorId(id) {
+  return requisitar(`/gestao/profissionais/${id}`);
+}
+
 export function atualizarProfissional(id, dados) {
-  return requisitar(`/profissionais/${id}`, {
+  return requisitar(`/gestao/profissionais/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(prepararDados(dados)),
@@ -103,48 +118,18 @@ export function atualizarProfissional(id, dados) {
 
 export function alterarDisponibilidade(id, novaDisponibilidade) {
   const query = montarQuery({ novaDisponibilidade });
-  return requisitar(`/profissionais/${id}/disponibilidade?${query}`, {
+  return requisitar(`/gestao/profissionais/${id}/disponibilidade?${query}`, {
     method: "PATCH",
   });
 }
 
 export function alterarAnuncioAtivo(id, anuncioAtivo) {
   const query = montarQuery({ anuncioAtivo });
-  return requisitar(`/profissionais/${id}/ativo?${query}`, { method: "PATCH" });
-}
-
-// MÉTODOS GESTÃO
-
-export function listarProfissionaisGestao(filtros = {}) {
-  const {
-    nome,
-    nomeExibicao,
-    especialidade,
-    disponibilidade,
-    page,
-    size,
-    sort,
-  } = {
-    ...FILTROS_PADRAO,
-    ...filtros,
-  };
-  const query = montarQuery({
-    nome,
-    nomeExibicao,
-    especialidade,
-    disponibilidade,
-    page,
-    size,
-    sort,
+  return requisitar(`/gestao/profissionais/${id}/anuncio-ativo?${query}`, {
+    method: "PATCH",
   });
-
-  return requisitar(`/gestao/profissionais?${query}`);
-}
-
-export function buscarProfissionalGestaoPorId(id) {
-  return requisitar(`/gestao/profissionais/${id}`);
 }
 
 export function deletarProfissional(id) {
-  return requisitar(`/profissionais/${id}`, { method: "DELETE" });
+  return requisitar(`/gestao/profissionais/${id}`, { method: "DELETE" });
 }

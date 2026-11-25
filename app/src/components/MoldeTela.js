@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { VERDE_ESCURO, FUNDO } from "./cores";
 
-export default function EstruturaTela({
+export default function MoldeTela({
   children,
   rolavel = false,
   comCabecalho = true,

@@ -1,12 +1,13 @@
-import React, { useState } from "react";
-import { Text, StyleSheet } from "react-native";
-import Secao from "./Secao";
-import CampoTexto from "./CampoTexto";
-import CampoGrupo from "./CampoGrupo";
-import SeletorOpcoes from "./SeletorOpcoes";
+import { useState } from "react";
+import { StyleSheet, Text } from "react-native";
+import { DISPONIBILIDADES, ESPECIALIDADES } from "../constants/opcoes";
 import Botao from "./Botao";
+import CampoGrupo from "./CampoGrupo";
+import CampoTexto from "./CampoTexto";
 import { ERRO } from "./cores";
-import { ESPECIALIDADES, DISPONIBILIDADES } from "../constants/opcoes";
+import Secao from "./Secao";
+import SeletorOpcoes from "./SeletorOpcoes";
+import { somenteDigitos } from "../utils/texto";
 
 const VAZIO = {
   nome: "",
@@ -18,8 +19,6 @@ const VAZIO = {
 };
 
 const REGEX_CONTATO = /^[1-9]{2}(9\d{8}|[2-5]\d{7})$/;
-
-const somenteDigitos = (texto) => texto.replace(/\D/g, "");
 
 function validar(v) {
   const erros = {};
