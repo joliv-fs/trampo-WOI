@@ -5,6 +5,7 @@ export class ErroApi extends Error {
   constructor(status, mensagem, campos = {}) {
     super(mensagem);
 
+    // this.name = "ErroApi";
     this.status = status;
     this.campos = campos;
   }
@@ -99,7 +100,6 @@ export function cadastrarProfissional(dados) {
 }
 
 // MÉTODOS GESTÃO
-
 export function listarProfissionaisGestao(filtros = {}) {
   return requisitar(`/gestao/profissionais?${montarQueryListagem(filtros)}`);
 }

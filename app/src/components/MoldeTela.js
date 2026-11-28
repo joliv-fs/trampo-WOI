@@ -8,7 +8,7 @@ import {
   StyleSheet,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { VERDE_ESCURO, FUNDO } from "./cores";
+import { VERDE_ESCURO, FUNDO } from "../constants/cores";
 
 export default function MoldeTela({
   children,
@@ -18,7 +18,7 @@ export default function MoldeTela({
   return (
     <SafeAreaView style={styles.tela} edges={comCabecalho ? ["top"] : []}>
       <KeyboardAvoidingView
-        style={styles.tela}
+        style={styles.centro}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         {comCabecalho && (

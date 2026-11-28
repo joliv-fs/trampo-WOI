@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, ActivityIndicator, StyleSheet } from "react-native";
 import Botao from "./Botao";
-import { VERDE_ESCURO } from "./cores";
+import { VERDE_ESCURO } from "../constants/cores";
 
 export default function StatusArea({
   carregando,

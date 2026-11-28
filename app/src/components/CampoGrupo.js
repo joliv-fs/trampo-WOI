@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
-import { ERRO } from "./cores";
+import { ERRO } from "../constants/cores";
 
 export default function CampoGrupo({ rotulo, erro, contador, children }) {
   return (

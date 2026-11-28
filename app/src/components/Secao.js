@@ -1,8 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { VERDE_ESCURO } from "./cores";
-import { BRANCO, TEXTO } from "../constants/cores";
+import { BRANCO, TEXTO, VERDE_ESCURO } from "../constants/cores";
 
 export default function Secao({ titulo, icone, children }) {
   return (

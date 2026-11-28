@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { abrirWhatsApp } from "../utils/whatsapp";
 import Botao from "./Botao";
+import { abrirWhatsApp } from "../utils/whatsapp";
 import {
   VERDE_LIMAO,
   ROSA_CLARO,

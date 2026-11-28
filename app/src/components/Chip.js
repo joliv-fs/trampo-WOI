@@ -1,7 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
-import { VERDE_ESCURO, ROSA_CLARO } from "./cores";
-import { BRANCO } from "../constants/cores";
+import { BRANCO, VERDE_ESCURO, ROSA_CLARO } from "../constants/cores";
 
 export default function Chip({ texto, selecionado, aoPressionar }) {
   return (

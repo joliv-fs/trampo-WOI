@@ -1,12 +1,12 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { StyleSheet, Text } from "react-native";
-import { DISPONIBILIDADES, ESPECIALIDADES } from "../constants/opcoes";
 import Botao from "./Botao";
 import CampoGrupo from "./CampoGrupo";
 import CampoTexto from "./CampoTexto";
-import { ERRO } from "./cores";
 import Secao from "./Secao";
 import SeletorOpcoes from "./SeletorOpcoes";
+import { ERRO } from "../constants/cores";
+import { DISPONIBILIDADES, ESPECIALIDADES } from "../constants/opcoes";
 import { somenteDigitos } from "../utils/texto";
 
 const VAZIO = {

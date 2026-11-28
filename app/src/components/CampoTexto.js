@@ -1,14 +1,13 @@
 import React from "react";
 import { TextInput, StyleSheet } from "react-native";
 import CampoGrupo from "./CampoGrupo";
-import { ERRO } from "./cores";
-import { BRANCO } from "../constants/cores";
+import { ERRO, BRANCO } from "../constants/cores";
 
 export default function CampoTexto({
   rotulo,
   valor,
   erro,
-  maxLenght,
+  maxLength,
   multilinha = false,
   ...resto
 }) {
