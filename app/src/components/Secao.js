@@ -1,6 +1,8 @@
-import React from "react";
-import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { StyleSheet, View } from "react-native";
+
+import Texto from "./Texto";
+import { FONTE } from "../constants/fontes";
 import { BRANCO, TEXTO, VERDE_ESCURO } from "../constants/cores";
 
 export default function Secao({ titulo, icone, children }) {
@@ -8,7 +10,7 @@ export default function Secao({ titulo, icone, children }) {
     <View style={styles.secao}>
       <View style={styles.titulo}>
         {icone && <Ionicons name={icone} size={20} color={VERDE_ESCURO} />}
-        <Text style={styles.tituloTexto}>{titulo}</Text>
+        <Texto style={styles.tituloTexto}>{titulo}</Texto>
       </View>
       {children}
     </View>
@@ -30,7 +32,7 @@ const styles = StyleSheet.create({
   },
   tituloTexto: {
     fontSize: 17,
-    fontWeight: "bold",
+    fontFamily: FONTE.bold,
     color: TEXTO,
   },
 });

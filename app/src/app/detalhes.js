@@ -1,9 +1,11 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
+import { useLocalSearchParams } from "expo-router";
 
+import useCarregar from "../hooks/useCarregar";
 import MoldeTela from "../components/MoldeTela";
 import StatusArea from "../components/StatusArea";
 import CardProfissional from "../components/CardProfissional";
-import useCarregar from "../hooks/useCarregar";
+
 import { buscarProfissionalPorId } from "../services/api";
 
 export default function TelaDetalhes() {

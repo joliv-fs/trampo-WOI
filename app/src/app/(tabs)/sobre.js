@@ -1,8 +1,9 @@
-import React from "react";
-import { Text, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 
 import MoldeTela from "../../components/MoldeTela";
 import Secao from "../../components/Secao";
+
+import Texto from "../../components/Texto";
 
 const TOPICOS = [
   [
@@ -27,12 +28,12 @@ export default function TelaSobre() {
     <MoldeTela rolavel>
       {TOPICOS.map(([titulo, icone, texto]) => (
         <Secao key={titulo} titulo={titulo} icone={icone}>
-          <Text style={styles.texto}>{texto}</Text>
+          <Texto style={styles.texto}>{texto}</Texto>
         </Secao>
       ))}
-      <Text style={styles.versao}>
+      <Texto style={styles.versao}>
         Trampô • versão 1.0 (projeto integrador)
-      </Text>
+      </Texto>
     </MoldeTela>
   );
 }

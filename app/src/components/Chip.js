@@ -1,6 +1,8 @@
-import React from "react";
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
-import { BRANCO, VERDE_ESCURO, ROSA_CLARO } from "../constants/cores";
+import { StyleSheet, TouchableOpacity } from "react-native";
+
+import Texto from "./Texto";
+import { FONTE } from "../constants/fontes";
+import { BRANCO, LINHO_SUAVE, VERDE_ESCURO } from "../constants/cores";
 
 export default function Chip({ texto, selecionado, aoPressionar }) {
   return (
@@ -8,18 +10,18 @@ export default function Chip({ texto, selecionado, aoPressionar }) {
       style={[styles.chip, selecionado && styles.chipSelecionado]}
       onPress={aoPressionar}
     >
-      <Text
+      <Texto
         style={[styles.chipTexto, selecionado && styles.chipTextoSelecionado]}
       >
         {texto}
-      </Text>
+      </Texto>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   chip: {
-    backgroundColor: ROSA_CLARO,
+    backgroundColor: LINHO_SUAVE,
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 20,
@@ -33,6 +35,6 @@ const styles = StyleSheet.create({
   },
   chipTextoSelecionado: {
     color: BRANCO,
-    fontWeight: "600",
+    fontFamily: FONTE.semibold,
   },
 });

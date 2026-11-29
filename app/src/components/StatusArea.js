@@ -1,6 +1,8 @@
-import React from "react";
-import { View, Text, ActivityIndicator, StyleSheet } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+
 import Botao from "./Botao";
+
+import Texto from "./Texto";
 import { VERDE_ESCURO } from "../constants/cores";
 
 export default function StatusArea({
@@ -21,7 +23,7 @@ export default function StatusArea({
   if (erro) {
     return (
       <View style={[styles.espaco, styles.centro]}>
-        <Text style={styles.mensagem}>{erro}</Text>
+        <Texto style={styles.mensagem}>{erro}</Texto>
         <Botao
           texto="Tentar novamente"
           aoPressionar={aoTentarNovamente}

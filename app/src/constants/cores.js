@@ -1,7 +1,7 @@
 export const VERDE_ESCURO = "#2F5D50";
 export const VERDE_LIMAO = "#C8F060";
-export const FUNDO = "#FFF5F0";
-export const ROSA_CLARO = "#F8E3DA";
+export const FUNDO = "#FAF9F6";
+export const LINHO_SUAVE = "#F0EDE6";
 export const TEXTO_ESCURO = "#1F3D34";
 export const ERRO = "#B3261E";
 export const BRANCO = "#FFFFFF";

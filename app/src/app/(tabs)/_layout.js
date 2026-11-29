@@ -1,8 +1,8 @@
-import React from "react";
-import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
 
-import { VERDE_ESCURO, FUNDO } from "../../constants/cores";
+import { FONTE } from "../../constants/fontes";
+import { FUNDO, VERDE_ESCURO } from "../../constants/cores";
 
 const aba = (titulo, icone) => ({
   title: titulo,
@@ -18,6 +18,7 @@ export default function LayoutAbas() {
         headerShown: false,
         tabBarActiveTintColor: VERDE_ESCURO,
         tabBarStyle: { backgroundColor: FUNDO },
+        tabBarLabelStyle: { fontFamily: FONTE.semibold },
       }}
     >
       <Tabs.Screen name="index" options={aba("Início", "home-outline")} />

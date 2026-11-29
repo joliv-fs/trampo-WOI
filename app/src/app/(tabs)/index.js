@@ -1,18 +1,14 @@
-import React from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
+import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 
-import MoldeTela from "../../components/MoldeTela";
 import Botao from "../../components/Botao";
+import MoldeTela from "../../components/MoldeTela";
 import Secao from "../../components/Secao";
-import { VERDE_ESCURO, VERDE_LIMAO, ROSA_CLARO } from "../../constants/cores";
+
+import Texto from "../../components/Texto";
+import { FONTE } from "../../constants/fontes";
+import { VERDE_ESCURO, VERDE_LIMAO } from "../../constants/cores";
 
 const CATEGORIAS = [
   ["ELETRICISTA", "Elétrica", "flash-outline"],
@@ -25,8 +21,8 @@ const CATEGORIAS = [
 
 const PASSOS = [
   [
-    "Escolha o serviço",
-    "Busque a categoria ou o tipo de conserto que precisa.",
+    "Escolha um serviço",
+    "Encontre o serviço que você precisa de forma rápida e prática.",
   ],
   ["Fale direto pelo WhatsApp", "Combine tudo com quem faz."],
   ["Tudo resolvido!", "O profissional vai até você e resolve com agilidade."],
@@ -38,13 +34,13 @@ export default function TelaInicio() {
   return (
     <MoldeTela rolavel>
       <View style={styles.hero}>
-        <Text style={styles.heroTitulo}>
-          A ajuda certa pra sua casa em poucos minutos.
-        </Text>
-        <Text style={styles.heroTexto}>
-          Conectamos você direto com especialistas locais prontos pra resolver
-          qualquer trampo.
-        </Text>
+        <Texto style={styles.heroTitulo}>
+          Encontre profissionais confiáveis sem sair de casa.
+        </Texto>
+        <Texto style={styles.heroTexto}>
+          Contrate serviços de manutenção, reformas, montagem e muito mais com
+          praticidade e segurança.
+        </Texto>
         <View style={styles.heroBotoes}>
           <Botao
             texto="Achar trampo"
@@ -54,7 +50,7 @@ export default function TelaInicio() {
             style={styles.botaoMetade}
           />
           <Botao
-            texto="Anunciar"
+            texto="Quero trabalhar"
             icone="add-circle-outline"
             variante="secundario"
             aoPressionar={() => router.push("/anunciar")}
@@ -63,7 +59,7 @@ export default function TelaInicio() {
         </View>
       </View>
 
-      <Text style={styles.titulo}>Categorias rápidas</Text>
+      <Texto style={styles.titulo}>Serviços populares</Texto>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -81,31 +77,31 @@ export default function TelaInicio() {
             }
           >
             <Ionicons name={icone} size={26} color={VERDE_ESCURO} />
-            <Text style={styles.categoriaTexto}>{texto}</Text>
+            <Texto style={styles.categoriaTexto}>{texto}</Texto>
           </TouchableOpacity>
         ))}
       </ScrollView>
 
-      <Secao titulo="Como o Trampô funciona">
+      <Secao titulo="Como o Trampô funciona?">
         {PASSOS.map(([titulo, texto], indice) => (
           <View key={titulo} style={styles.passo}>
             <View style={styles.passoNumero}>
-              <Text style={styles.passoNumeroTexto}>{indice + 1}</Text>
+              <Texto style={styles.passoNumeroTexto}>{indice + 1}</Texto>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.passoTitulo}>{titulo}</Text>
-              <Text style={styles.passoTexto}>{texto}</Text>
+              <Texto style={styles.passoTitulo}>{titulo}</Texto>
+              <Texto style={styles.passoTexto}>{texto}</Texto>
             </View>
           </View>
         ))}
       </Secao>
 
-      <Secao titulo="É autônomo ou diarista?">
-        <Text style={styles.passoTexto}>
+      <Secao titulo="Quer divulgar seu serviço?">
+        <Texto style={styles.passoTexto}>
           Receba contatos de clientes hoje mesmo, sem mensalidade.
-        </Text>
+        </Texto>
         <Botao
-          texto="Cadastrar grátis"
+          texto="Cadastra-se grátis!"
           aoPressionar={() => router.push("/anunciar")}
           style={styles.botaoCadastro}
         />
@@ -123,7 +119,7 @@ const styles = StyleSheet.create({
   },
   heroTitulo: {
     fontSize: 24,
-    fontWeight: "bold",
+    fontFamily: FONTE.bold,
     color: "#FFFFFF",
     marginBottom: 8,
   },
@@ -142,7 +138,7 @@ const styles = StyleSheet.create({
   },
   titulo: {
     fontSize: 18,
-    fontWeight: "bold",
+    fontFamily: FONTE.bold,
     color: "#1F1F1F",
     marginBottom: 12,
   },
@@ -179,12 +175,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   passoNumeroTexto: {
-    fontWeight: "bold",
+    fontFamily: FONTE.bold,
     color: VERDE_ESCURO,
   },
   passoTitulo: {
     fontSize: 15,
-    fontWeight: "600",
+    fontFamily: FONTE.semibold,
     color: "#1F1F1F",
   },
   passoTexto: {

@@ -1,13 +1,16 @@
-import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+
 import Botao from "./Botao";
 import { abrirWhatsApp } from "../utils/whatsapp";
+
+import Texto from "./Texto";
+import { FONTE } from "../constants/fontes";
 import {
-  VERDE_LIMAO,
-  ROSA_CLARO,
-  TEXTO_ESCURO,
   BRANCO,
+  LINHO_SUAVE,
   TEXTO,
+  TEXTO_ESCURO,
+  VERDE_LIMAO,
 } from "../constants/cores";
 
 export default function CardProfissional({
@@ -22,30 +25,30 @@ export default function CardProfissional({
     <View style={styles.card}>
       <View style={styles.topo}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.nome}>{profissional.nomeExibicao}</Text>
-          <Text style={styles.especialidade}>
+          <Texto style={styles.nome}>{profissional.nomeExibicao}</Texto>
+          <Texto style={styles.especialidade}>
             {profissional.especialidadeDescricao}
-          </Text>
+          </Texto>
         </View>
 
         <View
           style={[
             styles.etiqueta,
-            { backgroundColor: imediata ? VERDE_LIMAO : ROSA_CLARO },
+            { backgroundColor: imediata ? VERDE_LIMAO : LINHO_SUAVE },
           ]}
         >
-          <Text style={styles.etiquetaTexto}>
+          <Texto style={styles.etiquetaTexto}>
             {imediata ? "Imediata" : "Agendamento"}
-          </Text>
+          </Texto>
         </View>
       </View>
 
-      <Text
+      <Texto
         style={styles.descricao}
         numberOfLines={resumoCompleto ? undefined : 2}
       >
         {profissional.resumoProfissional}
-      </Text>
+      </Texto>
 
       {!previa && (
         <View style={styles.botoes}>
@@ -85,7 +88,7 @@ const styles = StyleSheet.create({
   },
   nome: {
     fontSize: 17,
-    fontWeight: "bold",
+    fontFamily: FONTE.bold,
     color: TEXTO,
   },
   especialidade: {
@@ -106,7 +109,7 @@ const styles = StyleSheet.create({
   },
   etiquetaTexto: {
     fontSize: 12,
-    fontWeight: "600",
+    fontFamily: FONTE.semibold,
     color: TEXTO_ESCURO,
   },
   botoes: {

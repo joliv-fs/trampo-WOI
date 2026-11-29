@@ -1,22 +1,19 @@
-import React from "react";
-import {
-  Text,
-  TouchableOpacity,
-  ActivityIndicator,
-  StyleSheet,
-} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { ActivityIndicator, StyleSheet, TouchableOpacity } from "react-native";
+
+import Texto from "./Texto";
+import { FONTE } from "../constants/fontes";
 import {
+  BRANCO,
+  LINHO_SUAVE,
+  TEXTO_ESCURO,
   VERDE_ESCURO,
   VERDE_LIMAO,
-  ROSA_CLARO,
-  TEXTO_ESCURO,
-  BRANCO,
 } from "../constants/cores";
 
 const VARIANTES = {
   principal: { fundo: VERDE_ESCURO, texto: BRANCO },
-  secundario: { fundo: ROSA_CLARO, texto: TEXTO_ESCURO },
+  secundario: { fundo: LINHO_SUAVE, texto: TEXTO_ESCURO },
   destaque: { fundo: VERDE_LIMAO, texto: TEXTO_ESCURO },
 };
 
@@ -48,7 +45,7 @@ export default function Botao({
       ) : (
         <>
           {icone && <Ionicons name={icone} size={20} color={cores.texto} />}
-          <Text style={[styles.texto, { color: cores.texto }]}>{texto}</Text>
+          <Texto style={[styles.texto, { color: cores.texto }]}>{texto}</Texto>
         </>
       )}
     </TouchableOpacity>
@@ -70,6 +67,6 @@ const styles = StyleSheet.create({
   },
   texto: {
     fontSize: 15,
-    fontWeight: "bold",
+    fontFamily: FONTE.bold,
   },
 });

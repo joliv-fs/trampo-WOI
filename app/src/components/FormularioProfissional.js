@@ -1,13 +1,16 @@
-import React, { useState } from "react";
-import { StyleSheet, Text } from "react-native";
+import { useState } from "react";
+import { StyleSheet } from "react-native";
+
 import Botao from "./Botao";
 import CampoGrupo from "./CampoGrupo";
 import CampoTexto from "./CampoTexto";
 import Secao from "./Secao";
 import SeletorOpcoes from "./SeletorOpcoes";
-import { ERRO } from "../constants/cores";
 import { DISPONIBILIDADES, ESPECIALIDADES } from "../constants/opcoes";
 import { somenteDigitos } from "../utils/texto";
+
+import Texto from "./Texto";
+import { ERRO } from "../constants/cores";
 
 const VAZIO = {
   nome: "",
@@ -140,7 +143,7 @@ export default function FormularioProfissional({
         />
       </Secao>
 
-      {erroGeral ? <Text style={styles.erroGeral}>{erroGeral}</Text> : null}
+      {erroGeral ? <Texto style={styles.erroGeral}>{erroGeral}</Texto> : null}
 
       <Botao texto={textoBotao} aoPressionar={enviar} carregando={enviando} />
     </>

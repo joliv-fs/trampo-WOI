@@ -1,13 +1,17 @@
-import React, { useState } from "react";
-import { Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
+import { useState } from "react";
+import { StyleSheet } from "react-native";
+
+import { useMeuPerfil } from "../../context/MeuPerfilContext";
+import { cadastrarProfissional } from "../../services/api";
+import { aviso } from "../../utils/aviso";
 
 import MoldeTela from "../../components/MoldeTela";
 import FormularioProfissional from "../../components/FormularioProfissional";
-import { cadastrarProfissional } from "../../services/api";
-import { useMeuPerfil } from "../../context/MeuPerfilContext";
-import { aviso } from "../../utils/aviso";
-import { VERDE_LIMAO, VERDE_ESCURO } from "../../constants/cores";
+
+import Texto from "../../components/Texto";
+import { FONTE } from "../../constants/fontes";
+import { VERDE_ESCURO, VERDE_LIMAO } from "../../constants/cores";
 
 export default function TelaAnunciar() {
   const router = useRouter();
@@ -29,11 +33,11 @@ export default function TelaAnunciar() {
 
   return (
     <MoldeTela rolavel>
-      <Text style={styles.selo}>Cadastro rápido e gratuito</Text>
-      <Text style={styles.titulo}>Anuncie seu Trampô</Text>
-      <Text style={styles.subtitulo}>
+      <Texto style={styles.selo}>Cadastro rápido e gratuito</Texto>
+      <Texto style={styles.titulo}>Anuncie seu Trampô</Texto>
+      <Texto style={styles.subtitulo}>
         Conecte-se a clientes da sua região em poucos minutos.
-      </Text>
+      </Texto>
 
       <FormularioProfissional
         key={chave}
@@ -50,7 +54,7 @@ const styles = StyleSheet.create({
     backgroundColor: VERDE_LIMAO,
     color: VERDE_ESCURO,
     fontSize: 12,
-    fontWeight: "600",
+    fontFamily: FONTE.semibold,
     paddingVertical: 4,
     paddingHorizontal: 10,
     borderRadius: 12,
@@ -59,7 +63,7 @@ const styles = StyleSheet.create({
   },
   titulo: {
     fontSize: 26,
-    fontWeight: "bold",
+    fontFamily: FONTE.bold,
     color: "#1F1F1F",
   },
   subtitulo: {

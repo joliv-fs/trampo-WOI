@@ -1,5 +1,4 @@
-import React from "react";
-import { View, ScrollView, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import Chip from "./Chip";
 
 export default function SeletorOpcoes({

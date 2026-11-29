@@ -1,7 +1,9 @@
-import React from "react";
-import { TextInput, StyleSheet } from "react-native";
+import { StyleSheet, TextInput } from "react-native";
+
 import CampoGrupo from "./CampoGrupo";
-import { ERRO, BRANCO } from "../constants/cores";
+
+import { FONTE } from "../constants/fontes";
+import { BRANCO, ERRO } from "../constants/cores";
 
 export default function CampoTexto({
   rotulo,
@@ -42,6 +44,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     borderWidth: 1,
     borderColor: "transparent",
+    fontFamily: FONTE.regular,
   },
   multilinha: {
     minHeight: 90,

@@ -1,21 +1,25 @@
-import React, { useCallback } from "react";
-import { View, Text, Switch, StyleSheet } from "react-native";
-import { useRouter, useFocusEffect } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback } from "react";
+import { StyleSheet, Switch, View } from "react-native";
 
-import MoldeTela from "../../components/MoldeTela";
-import Secao from "../../components/Secao";
-import Botao from "../../components/Botao";
-import StatusArea from "../../components/StatusArea";
-import CardProfissional from "../../components/CardProfissional";
-import FormularioProfissional from "../../components/FormularioProfissional";
+import { useMeuPerfil } from "../../context/MeuPerfilContext";
 import useCarregar from "../../hooks/useCarregar";
 import {
-  buscarProfissionalGestaoPorId,
-  atualizarProfissional,
   alterarAnuncioAtivo,
+  atualizarProfissional,
+  buscarProfissionalGestaoPorId,
 } from "../../services/api";
-import { useMeuPerfil } from "../../context/MeuPerfilContext";
 import { aviso } from "../../utils/aviso";
+
+import Botao from "../../components/Botao";
+import CardProfissional from "../../components/CardProfissional";
+import FormularioProfissional from "../../components/FormularioProfissional";
+import MoldeTela from "../../components/MoldeTela";
+import Secao from "../../components/Secao";
+import StatusArea from "../../components/StatusArea";
+
+import Texto from "../../components/Texto";
+import { FONTE } from "../../constants/fontes";
 import { VERDE_ESCURO, VERDE_LIMAO } from "../../constants/cores";
 
 export default function TelaPerfil({ navigation }) {
@@ -55,9 +59,9 @@ export default function TelaPerfil({ navigation }) {
     return (
       <MoldeTela rolavel>
         <Secao titulo="Você ainda não tem um anúncio" icone="person-outline">
-          <Text style={styles.texto}>
+          <Texto style={styles.texto}>
             Crie seu anúncio para aparecer na vitrine e receber contatos.
-          </Text>
+          </Texto>
           <Botao
             texto="Anunciar agora"
             aoPressionar={() => router.push("/anunciar")}
@@ -69,7 +73,7 @@ export default function TelaPerfil({ navigation }) {
   }
 
   return (
-    <MoldeTela roalvel>
+    <MoldeTela rolavel>
       <StatusArea
         carregando={carregando && !perfil}
         erro={erro}
@@ -77,16 +81,18 @@ export default function TelaPerfil({ navigation }) {
       >
         {perfil && (
           <>
-            <Text style={styles.subtitulo}>Prévia na vitrine</Text>
+            <Texto style={styles.subtitulo}>
+              Configure como seu anúncio aparece em nossa vitrine.
+            </Texto>
             <CardProfissional profissional={perfil} previa />
 
             <Secao titulo="Anúncio" icone="eye-outline">
               <View style={styles.linhaSwitch}>
-                <Text style={styles.texto}>
+                <Texto style={styles.texto}>
                   {perfil.anuncioAtivo
                     ? "Visível na vitrine"
                     : "Pausado (ninguém te encontra)"}
-                </Text>
+                </Texto>
                 <Switch
                   value={perfil.anuncioAtivo}
                   onValueChange={alternarAnuncio}
@@ -111,7 +117,7 @@ export default function TelaPerfil({ navigation }) {
 const styles = StyleSheet.create({
   subtitulo: {
     fontSize: 13,
-    fontWeight: "600",
+    fontFamily: FONTE.semibold,
     color: "#333",
     marginBottom: 8,
   },

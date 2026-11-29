@@ -1,14 +1,9 @@
-import React from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  StyleSheet,
-} from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { VERDE_ESCURO, FUNDO } from "../constants/cores";
+
+import Texto from "./Texto";
+import { FONTE } from "../constants/fontes";
+import { FUNDO, VERDE_ESCURO } from "../constants/cores";
 
 export default function MoldeTela({
   children,
@@ -17,14 +12,11 @@ export default function MoldeTela({
 }) {
   return (
     <SafeAreaView style={styles.tela} edges={comCabecalho ? ["top"] : []}>
-      <KeyboardAvoidingView
-        style={styles.centro}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
+      <View style={styles.centro}>
         {comCabecalho && (
           <View style={styles.cabecalho}>
-            <Text style={styles.logo}>Trampô</Text>
-            <Text style={styles.slogan}>Chamou, resolveu.</Text>
+            <Texto style={styles.logo}>Trampô</Texto>
+            <Texto style={styles.slogan}>Chamou, resolveu.</Texto>
           </View>
         )}
 
@@ -38,7 +30,7 @@ export default function MoldeTela({
         ) : (
           children
         )}
-      </KeyboardAvoidingView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -48,6 +40,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: FUNDO,
   },
+  centro: {
+    flex: 1,
+    width: "100%",
+    maxWidth: 480,
+    alignSelf: "center",
+  },
   cabecalho: {
     paddingHorizontal: 16,
     paddingTop: 8,
@@ -55,8 +53,8 @@ const styles = StyleSheet.create({
   },
   logo: {
     fontSize: 24,
-    fontWeight: "bold",
     color: VERDE_ESCURO,
+    fontFamily: FONTE.marca,
   },
   slogan: {
     fontSize: 13,

@@ -1,22 +1,25 @@
-import React, { useState, useEffect, useRef } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  FlatList,
-  ActivityIndicator,
-  StyleSheet,
-} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  TextInput,
+  View,
+} from "react-native";
 
+import { DISPONIBILIDADES, ESPECIALIDADES } from "../../constants/opcoes";
+import { listarProfissionais } from "../../services/api";
+
+import CardProfissional from "../../components/CardProfissional";
 import MoldeTela from "../../components/MoldeTela";
 import SeletorOpcoes from "../../components/SeletorOpcoes";
-import CardProfissional from "../../components/CardProfissional";
 import StatusArea from "../../components/StatusArea";
+
+import Texto from "../../components/Texto";
+import { FONTE } from "../../constants/fontes";
 import { VERDE_ESCURO } from "../../constants/cores";
-import { listarProfissionais } from "../../services/api";
-import { DISPONIBILIDADES, ESPECIALIDADES } from "../../constants/opcoes";
 
 const TAMANHO_PAGINA = 5;
 
@@ -120,9 +123,9 @@ export default function TelaVitrine() {
       </View>
 
       <View style={styles.linhaTitulo}>
-        <Text style={styles.tituloFiltro}>Disponibilidade</Text>
+        <Texto style={styles.tituloFiltro}>Disponibilidade</Texto>
         {!carregando && !erro && (
-          <Text style={styles.contador}>{totalElementos} encontrados</Text>
+          <Texto style={styles.contador}>{totalElementos} encontrados</Texto>
         )}
       </View>
       <SeletorOpcoes
@@ -132,9 +135,9 @@ export default function TelaVitrine() {
         style={styles.chips}
       />
 
-      <Text style={[styles.tituloFiltro, styles.margemLateral]}>
+      <Texto style={[styles.tituloFiltro, styles.margemLateral]}>
         Especialidade
-      </Text>
+      </Texto>
       <SeletorOpcoes
         opcoes={FILTRO_ESPECIALIDADE}
         valor={especialidade}
@@ -163,7 +166,7 @@ export default function TelaVitrine() {
           onEndReached={carregarProximaPagina}
           onEndReachedThreshold={0.5}
           ListEmptyComponent={
-            <Text style={styles.vazio}>Nenhum profissional encontrado.</Text>
+            <Texto style={styles.vazio}>Nenhum profissional encontrado.</Texto>
           }
           ListFooterComponent={
             carregandoMais ? (
@@ -191,6 +194,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 8,
     fontSize: 15,
+    fontFamily: FONTE.regular,
   },
   margemLateral: {
     marginHorizontal: 16,
@@ -202,7 +206,7 @@ const styles = StyleSheet.create({
   },
   tituloFiltro: {
     fontSize: 13,
-    fontWeight: "600",
+    fontFamily: FONTE.semibold,
     color: "#333",
     marginBottom: 8,
   },

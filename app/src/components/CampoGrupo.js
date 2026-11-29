@@ -1,18 +1,20 @@
-import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
+
+import Texto from "./Texto";
+import { FONTE } from "../constants/fontes";
 import { ERRO } from "../constants/cores";
 
 export default function CampoGrupo({ rotulo, erro, contador, children }) {
   return (
     <View style={styles.grupo}>
       <View style={styles.linhaRotulo}>
-        <Text style={styles.rotulo}>{rotulo}</Text>
-        {contador ? <Text style={styles.contador}>{contador}</Text> : null}
+        <Texto style={styles.rotulo}>{rotulo}</Texto>
+        {contador ? <Texto style={styles.contador}>{contador}</Texto> : null}
       </View>
 
       {children}
 
-      {erro ? <Text>{erro}</Text> : null}
+      {erro ? <Texto>{erro}</Texto> : null}
     </View>
   );
 }
@@ -28,7 +30,7 @@ const styles = StyleSheet.create({
   },
   rotulo: {
     fontSize: 13,
-    fontWeight: "600",
+    fontFamily: FONTE.semibold,
     color: "#333",
   },
   contador: {
