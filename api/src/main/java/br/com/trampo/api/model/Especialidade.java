@@ -3,6 +3,13 @@ package br.com.trampo.api.model;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+/**
+ * Áreas de atuação disponíveis para o anúncio.
+ * O nome da constante é salvo no banco como texto (EnumType.STRING): renomear
+ * uma constante
+ * exige migrar os dados existentes. {@code descricao} é o texto exibido ao
+ * usuário.
+ */
 @Getter
 @AllArgsConstructor
 public enum Especialidade {

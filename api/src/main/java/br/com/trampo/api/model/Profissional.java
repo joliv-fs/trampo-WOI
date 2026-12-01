@@ -16,6 +16,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Anúncio de um profissional autônomo, exibido na vitrine.
+ * Guarda dados privados (nome completo) e públicos (nome de exibição, contato,
+ * resumo).
+ */
 @Entity
 @Table(name = "profissionais")
 @Getter
@@ -35,6 +40,8 @@ public class Profissional {
     @Column(nullable = false, length = 15)
     private String contato;
 
+    // Nome de exibição único: a unicidade é garantida pela versão normalizada,
+    // nomeExibicaoBusca
     @Setter
     @Column(nullable = false, length = 55)
     private String nomeExibicao;
@@ -53,17 +60,25 @@ public class Profissional {
     @Column(nullable = false)
     private Disponibilidade disponibilidade;
 
+    // true = visível na vitrine; false = pausado. Novos anúncios começam ativos.
     @Setter
     @Column(nullable = false)
     private boolean anuncioAtivo = true;
 
-    // NOVO
+    // Campos de busca: versões sem acento e em minúsculas, usadas em filtros e
+    // ordenação.
+    // Sem @Setter de propósito: são recalculados automaticamente por
+    // atualizarCamposBusca().
     @Column(length = 100)
     private String nomeBusca;
 
+    // unique = true: impede dois anúncios com o mesmo nome, mesmo que difiram só em
+    // acento ou maiúscula
     @Column(length = 55, unique = true)
     private String nomeExibicaoBusca;
 
+    // Executa antes de inserir e antes de atualizar, mantendo os campos de busca
+    // sempre sincronizados
     @PrePersist
     @PreUpdate
     private void atualizarCamposBusca() {
