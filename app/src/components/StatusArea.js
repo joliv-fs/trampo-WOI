@@ -1,9 +1,14 @@
+/**
+ * Mostra o estado de uma busca: carregando, erro (com botão de nova tentativa) ou o conteúdo.
+ * Pensado para ser usado com o hook useCarregar.
+ */
+
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 import Botao from "./Botao";
 
+import { TEXTO_SUAVE, VERDE_ESCURO } from "../constants/cores";
 import Texto from "./Texto";
-import { VERDE_ESCURO } from "../constants/cores";
 
 export default function StatusArea({
   carregando,
@@ -11,6 +16,7 @@ export default function StatusArea({
   aoTentarNovamente,
   children,
 }) {
+  // Ordem de prioridade: carregando > erro > conteúdo
   if (carregando) {
     return (
       <ActivityIndicator
@@ -46,7 +52,7 @@ const styles = StyleSheet.create({
   },
   mensagem: {
     textAlign: "center",
-    color: "#888",
+    color: TEXTO_SUAVE,
   },
   botao: {
     marginTop: 16,

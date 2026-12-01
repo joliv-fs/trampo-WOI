@@ -7,9 +7,17 @@ import MoldeTela from "../../components/MoldeTela";
 import Secao from "../../components/Secao";
 
 import Texto from "../../components/Texto";
+import {
+  BRANCO,
+  TEXTO,
+  TEXTO_MEDIO,
+  TEXTO_SECUNDARIO,
+  VERDE_ESCURO,
+  VERDE_LIMAO,
+} from "../../constants/cores";
 import { FONTE } from "../../constants/fontes";
-import { VERDE_ESCURO, VERDE_LIMAO } from "../../constants/cores";
 
+// Atalhos da home: [valor do enum Especialidade, rótulo curto, ícone Ionicons].
 const CATEGORIAS = [
   ["ELETRICISTA", "Elétrica", "flash-outline"],
   ["ENCANADOR", "Hidráulica", "water-outline"],
@@ -19,6 +27,7 @@ const CATEGORIAS = [
   ["MONTADOR_DE_MOVEIS", "Móveis", "bed-outline"],
 ];
 
+// [título, descrição] de cada passo de "Como funciona"
 const PASSOS = [
   [
     "Escolha um serviço",
@@ -28,6 +37,7 @@ const PASSOS = [
   ["Tudo resolvido!", "O profissional vai até você e resolve com agilidade."],
 ];
 
+/** Tela inicial: apresentação do app, atalhos por categoria e explicação de como funciona. */
 export default function TelaInicio() {
   const router = useRouter();
 
@@ -72,6 +82,7 @@ export default function TelaInicio() {
             onPress={() =>
               router.push({
                 pathname: "/vitrine",
+                // "t: Date.now()" muda a cada toque, para a vitrine reaplicar o filtro mesmo quando o usuário escolhe a mesma categoria duas vezes (as abas continuam montadas)
                 params: { especialidade: valor, t: Date.now() },
               })
             }
@@ -101,7 +112,7 @@ export default function TelaInicio() {
           Receba contatos de clientes hoje mesmo, sem mensalidade.
         </Texto>
         <Botao
-          texto="Cadastra-se grátis!"
+          texto="Cadastre-se grátis!"
           aoPressionar={() => router.push("/anunciar")}
           style={styles.botaoCadastro}
         />
@@ -120,12 +131,12 @@ const styles = StyleSheet.create({
   heroTitulo: {
     fontSize: 24,
     fontFamily: FONTE.bold,
-    color: "#FFFFFF",
+    color: BRANCO,
     marginBottom: 8,
   },
   heroTexto: {
     fontSize: 14,
-    color: "#E6F0EC",
+    color: BRANCO,
     lineHeight: 20,
     marginBottom: 16,
   },
@@ -139,7 +150,7 @@ const styles = StyleSheet.create({
   titulo: {
     fontSize: 18,
     fontFamily: FONTE.bold,
-    color: "#1F1F1F",
+    color: TEXTO,
     marginBottom: 12,
   },
   categorias: {
@@ -151,14 +162,14 @@ const styles = StyleSheet.create({
     height: 84,
     marginRight: 10,
     borderRadius: 16,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: BRANCO,
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
   },
   categoriaTexto: {
     fontSize: 12,
-    color: "#333",
+    color: TEXTO_MEDIO,
   },
   passo: {
     flexDirection: "row",
@@ -181,11 +192,11 @@ const styles = StyleSheet.create({
   passoTitulo: {
     fontSize: 15,
     fontFamily: FONTE.semibold,
-    color: "#1F1F1F",
+    color: TEXTO,
   },
   passoTexto: {
     fontSize: 13,
-    color: "#555",
+    color: TEXTO_SECUNDARIO,
     lineHeight: 18,
   },
   botaoCadastro: {

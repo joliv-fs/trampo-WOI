@@ -1,3 +1,9 @@
+/**
+ * Opções dos seletores, no formato ["valor enviado à API", "texto exibido"].
+ * Os valores são constantes dos enums Disponibilidade e Especialidade da API;
+ */
+
+// Rótulos curtos para os botões de seleção; a descrição completa ("Atendimento imediato") vem da API em disponibilidadeDescricao
 export const DISPONIBILIDADES = [
   ["IMEDIATA", "Imediata"],
   ["AGENDAMENTO", "Agendamento"],

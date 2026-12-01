@@ -1,6 +1,17 @@
+/**
+ * Cliente da API Spring (porta 8080). Respeita o contrato descrito no Swagger da API.
+ */
+
 import { API_URL } from "../config";
 import { somenteDigitos } from "../utils/texto";
 
+const FILTROS_PADRAO = { page: 0, size: 9 };
+
+/**
+ * Erro padrão da camada de API.
+ * @property {number} status código HTTP (0 = sem conexão com o servidor)
+ * @property {Object} campos mensagens por campo, vindas da validação da API ({} se não houver)
+ */
 export class ErroApi extends Error {
   constructor(status, mensagem, campos = {}) {
     super(mensagem);
@@ -11,15 +22,21 @@ export class ErroApi extends Error {
   }
 }
 
+/**
+ * Função base de todas as chamadas: faz o fetch e converte falhas em ErroApi.
+ * Retorna null em respostas 204 (sem corpo).
+ */
 async function requisitar(caminho, opcoes) {
   let resposta;
 
   try {
     resposta = await fetch(`${API_URL}${caminho}`, opcoes);
   } catch {
+    // catch do fetch = servidor fora do ar ou rede indisponível (status 0)
     throw new ErroApi(0, "Não foi possível conectar à API. Ela está rodando?");
   }
 
+  // Lê o corpo de erro padronizado da API (ErroResponseDTO); se não for JSON, usa mensagem genérica
   if (!resposta.ok) {
     const erro = await resposta.json().catch(() => null);
 
@@ -38,6 +55,8 @@ async function requisitar(caminho, opcoes) {
 }
 
 // MÉTODOS AUXILIARES
+
+// Monta a query string ignorando parâmetros vazios, para não enviar "?nome=&sort="
 function montarQuery(params) {
   const query = new URLSearchParams();
 
@@ -49,6 +68,7 @@ function montarQuery(params) {
   return query.toString();
 }
 
+// Aplica os valores padrão de paginação e repassa só os filtros que a API aceita
 function montarQueryListagem(filtros) {
   const {
     nome,
@@ -74,19 +94,18 @@ function montarQueryListagem(filtros) {
   });
 }
 
+// Garante que o contato siga o formato esperado pela API: apenas dígitos
 function prepararDados(dados) {
   return { ...dados, contato: somenteDigitos(dados.contato) };
 }
 
-// alterar tamanho aqui talvez?
-const FILTROS_PADRAO = { page: 0, size: 9 };
+// MÉTODOS PÚBLICOS (vitrine)
 
-// MÉTODOS PÚBLICOS
 export function listarProfissionais(filtros = {}) {
   return requisitar(`/profissionais?${montarQueryListagem(filtros)}`);
 }
 
-//verificar se permanece esse método ... qual chance de um usuário final procura pelo id do profissional?
+// TODO: verificar se permanece esse método ... qual chance de um usuário final procura pelo id do profissional?
 export function buscarProfissionalPorId(id) {
   return requisitar(`/profissionais/${id}`);
 }
@@ -116,6 +135,7 @@ export function atualizarProfissional(id, dados) {
   });
 }
 
+// Os endpoints PATCH usam query params (não corpo JSON), conforme definido no controller
 export function alterarDisponibilidade(id, novaDisponibilidade) {
   const query = montarQuery({ novaDisponibilidade });
   return requisitar(`/gestao/profissionais/${id}/disponibilidade?${query}`, {

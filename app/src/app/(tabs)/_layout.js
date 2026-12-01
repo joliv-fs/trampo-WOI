@@ -1,9 +1,10 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 
-import { FONTE } from "../../constants/fontes";
 import { FUNDO, VERDE_ESCURO } from "../../constants/cores";
+import { FONTE } from "../../constants/fontes";
 
+// Fábrica de opções: evita repetir título e ícone em cada aba
 const aba = (titulo, icone) => ({
   title: titulo,
   tabBarIcon: ({ color, size }) => (
@@ -11,6 +12,7 @@ const aba = (titulo, icone) => ({
   ),
 });
 
+/** Barra de abas inferior. */
 export default function LayoutAbas() {
   return (
     <Tabs
