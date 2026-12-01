@@ -1,25 +1,20 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import {
-  ActivityIndicator,
-  FlatList,
-  StyleSheet,
-  TextInput,
-  View,
-} from "react-native";
+import { FlatList, StyleSheet, TextInput, View } from "react-native";
 
 import { DISPONIBILIDADES, ESPECIALIDADES } from "../../constants/opcoes";
 import { listarProfissionais } from "../../services/api";
 
 import CardProfissional from "../../components/CardProfissional";
 import MoldeTela from "../../components/MoldeTela";
+import Paginacao from "../../components/Paginacao";
 import SeletorOpcoes from "../../components/SeletorOpcoes";
 import StatusArea from "../../components/StatusArea";
 
 import Texto from "../../components/Texto";
-import { FONTE } from "../../constants/fontes";
 import { VERDE_ESCURO } from "../../constants/cores";
+import { FONTE } from "../../constants/fontes";
 
 const TAMANHO_PAGINA = 5;
 
@@ -32,11 +27,10 @@ export default function TelaVitrine() {
 
   const [profissionais, setProfissionais] = useState([]);
   const [paginaAtual, setPaginaAtual] = useState(0);
-  const [ultimaPagina, setUltimaPagina] = useState(true);
+  const [totalPaginas, setTotalPaginas] = useState(1);
   const [totalElementos, setTotalElementos] = useState(0);
 
   const [carregando, setCarregando] = useState(true);
-  const [carregandoMais, setCarregandoMais] = useState(false);
   const [erro, setErro] = useState("");
 
   const [busca, setBusca] = useState("");
@@ -55,12 +49,8 @@ export default function TelaVitrine() {
     requisicaoAtual.current = requisicaoAtual.current + 1;
     const idDestaRequisicao = requisicaoAtual.current;
 
-    if (numeroPagina === 0) {
-      setCarregando(true);
-      setErro("");
-    } else {
-      setCarregandoMais(true);
-    }
+    setCarregando(true);
+    setErro("");
 
     try {
       const dados = await listarProfissionais({
@@ -74,26 +64,17 @@ export default function TelaVitrine() {
 
       if (idDestaRequisicao !== requisicaoAtual.current) return;
 
-      if (numeroPagina === 0) {
-        setProfissionais(dados.conteudo);
-      } else {
-        setProfissionais((listaAnterior) => [
-          ...listaAnterior,
-          ...dados.conteudo,
-        ]);
-      }
-
+      setProfissionais(dados.conteudo);
       setPaginaAtual(dados.pagina);
-      setUltimaPagina(dados.ultima);
+      setTotalPaginas(dados.totalPaginas);
       setTotalElementos(dados.totalElementos);
     } catch (e) {
-      if (idDestaRequisicao === requisicaoAtual.current && numeroPagina == 0) {
+      if (idDestaRequisicao === requisicaoAtual.current) {
         setErro("Não foi possível carregar os profissionais.");
       }
     } finally {
       if (idDestaRequisicao === requisicaoAtual.current) {
         setCarregando(false);
-        setCarregandoMais(false);
       }
     }
   }
@@ -102,12 +83,6 @@ export default function TelaVitrine() {
     const temporizador = setTimeout(() => carregarPagina(0), 400);
     return () => clearTimeout(temporizador);
   }, [busca, disponibilidade, especialidade]);
-
-  function carregarProximaPagina() {
-    if (!ultimaPagina && !carregando && !carregandoMais) {
-      carregarPagina(paginaAtual + 1);
-    }
-  }
 
   return (
     <MoldeTela>
@@ -162,16 +137,17 @@ export default function TelaVitrine() {
               }
             />
           )}
+          style={styles.flatlist}
           contentContainerStyle={styles.lista}
-          onEndReached={carregarProximaPagina}
-          onEndReachedThreshold={0.5}
           ListEmptyComponent={
             <Texto style={styles.vazio}>Nenhum profissional encontrado.</Texto>
           }
           ListFooterComponent={
-            carregandoMais ? (
-              <ActivityIndicator color={VERDE_ESCURO} style={styles.rodape} />
-            ) : null
+            <Paginacao
+              pagina={paginaAtual}
+              totalPaginas={totalPaginas}
+              aoMudar={carregarPagina}
+            />
           }
         />
       </StatusArea>
