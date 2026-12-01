@@ -1,5 +1,6 @@
 package br.com.trampo.api.model;
 
+import br.com.trampo.api.util.TextoUtil;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -7,6 +8,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -33,7 +36,7 @@ public class Profissional {
     private String contato;
 
     @Setter
-    @Column(nullable = false, unique = true, length = 55)
+    @Column(nullable = false, length = 55)
     private String nomeExibicao;
 
     @Setter
@@ -43,11 +46,29 @@ public class Profissional {
     @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Profissao profissao;
+    private Especialidade especialidade;
 
     @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Disponibilidade disponibilidade;
+
+    @Setter
+    @Column(nullable = false)
+    private boolean anuncioAtivo = true;
+
+    // NOVO
+    @Column(length = 100)
+    private String nomeBusca;
+
+    @Column(length = 55, unique = true)
+    private String nomeExibicaoBusca;
+
+    @PrePersist
+    @PreUpdate
+    private void atualizarCamposBusca() {
+        this.nomeBusca = TextoUtil.paraBusca(this.nome);
+        this.nomeExibicaoBusca = TextoUtil.paraBusca(this.nomeExibicao);
+    }
 
 }

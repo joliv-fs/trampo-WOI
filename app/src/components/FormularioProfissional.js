@@ -1,0 +1,159 @@
+import { useState } from "react";
+import { StyleSheet } from "react-native";
+
+import Botao from "./Botao";
+import CampoGrupo from "./CampoGrupo";
+import CampoTexto from "./CampoTexto";
+import Secao from "./Secao";
+import SeletorOpcoes from "./SeletorOpcoes";
+import { DISPONIBILIDADES, ESPECIALIDADES } from "../constants/opcoes";
+import { somenteDigitos } from "../utils/texto";
+
+import Texto from "./Texto";
+import { ERRO } from "../constants/cores";
+
+const VAZIO = {
+  nome: "",
+  contato: "",
+  nomeExibicao: "",
+  resumoProfissional: "",
+  especialidade: "",
+  disponibilidade: "IMEDIATA",
+};
+
+const REGEX_CONTATO = /^[1-9]{2}(9\d{8}|[2-5]\d{7})$/;
+
+function validar(v) {
+  const erros = {};
+
+  if (!v.nome.trim()) erros.nome = "Informe seu nome completo.";
+
+  if (!REGEX_CONTATO.test(somenteDigitos(v.contato))) {
+    erros.contato = "Informe DDD + número (celular ou fixo).";
+  }
+
+  if (!v.nomeExibicao.trim())
+    erros.nomeExibicao = "Informe o nome utilizado para anunciar seu serviço.";
+
+  if (!v.especialidade)
+    erros.especialidade = "Escolha uma das especialidades disponíveis.";
+
+  if (!v.resumoProfissional.trim())
+    erros.resumoProfissional =
+      "Escreva uma breve apresentação dos serviços prestados.";
+
+  return erros;
+}
+
+export default function FormularioProfissional({
+  inicial,
+  textoBotao,
+  aoEnviar,
+}) {
+  const [valores, setValores] = useState({ ...VAZIO, ...inicial });
+  const [erros, setErros] = useState({});
+  const [erroGeral, setErroGeral] = useState("");
+  const [enviando, setEnviando] = useState(false);
+
+  function mudar(campo, valor) {
+    setValores((anterior) => ({ ...anterior, [campo]: valor }));
+  }
+
+  async function enviar() {
+    const errosEncontrados = validar(valores);
+    setErros(errosEncontrados);
+    setErroGeral("");
+
+    if (Object.keys(errosEncontrados).length > 0) return;
+
+    setEnviando(true);
+
+    try {
+      await aoEnviar({
+        nome: valores.nome,
+        contato: somenteDigitos(valores.contato),
+        nomeExibicao: valores.nomeExibicao,
+        resumoProfissional: valores.resumoProfissional,
+        especialidade: valores.especialidade,
+        disponibilidade: valores.disponibilidade,
+      });
+    } catch (e) {
+      setErros(e.campo || {});
+      setErroGeral(e.message);
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  return (
+    <>
+      <Secao titulo="Dados pessoais" icone="person-outline">
+        <CampoTexto
+          rotulo="Nome completo"
+          placeholder="Preencha aqui seu nome completo."
+          valor={valores.nome}
+          onChangeText={(texto) => mudar("nome", texto)}
+          maxLength={100}
+          erro={erros.nome}
+        />
+        <CampoTexto
+          rotulo="WhatsApp"
+          placeholder="Preencha aqui seu número para contato. Somente dígitos."
+          keyboardType="phone-pad"
+          valor={valores.contato}
+          onChangeText={(texto) => mudar("contato", texto)}
+          maxLength={15}
+          erro={erros.contato}
+        />
+      </Secao>
+
+      <Secao titulo="Perfil profissional" icone="construct-outline">
+        <CampoTexto
+          rotulo="Nome na vitrine"
+          placeholder="Preencha aqui o nome utilizado para anunciar seu serviço."
+          valor={valores.nomeExibicao}
+          onChangeText={(texto) => mudar("nomeExibicao", texto)}
+          maxLength={55}
+          erro={erros.nomeExibicao}
+        />
+        <CampoGrupo rotulo="Especialidade" erro={erros.especialidade}>
+          <SeletorOpcoes
+            opcoes={ESPECIALIDADES}
+            valor={valores.especialidade}
+            aoMudar={(valor) => mudar("especialidade", valor)}
+          />
+        </CampoGrupo>
+
+        <CampoGrupo rotulo="Disponibilidade" erro={erros.disponibilidade}>
+          <SeletorOpcoes
+            opcoes={DISPONIBILIDADES}
+            valor={valores.disponibilidade}
+            aoMudar={(valor) => mudar("disponibilidade", valor)}
+          />
+        </CampoGrupo>
+
+        <CampoTexto
+          rotulo="Resumo profissional"
+          placeholder="Conte o que você faz, em poucas linhas."
+          valor={valores.resumoProfissional}
+          onChangeText={(texto) => mudar("resumoProfissional", texto)}
+          maxLength={254}
+          multilinha
+          erro={erros.resumoProfissional}
+        />
+      </Secao>
+
+      {erroGeral ? <Texto style={styles.erroGeral}>{erroGeral}</Texto> : null}
+
+      <Botao texto={textoBotao} aoPressionar={enviar} carregando={enviando} />
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  erroGeral: {
+    color: ERRO,
+    textAlign: "center",
+    marginBottom: 12,
+  },
+});

@@ -7,8 +7,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum Disponibilidade {
     IMEDIATA("Atendimento imediato"),
-    AGENDAMENTO("Atendimento por agendamento"),
-    INDISPONIVEL("Atendimento indisponível no momento");
+    AGENDAMENTO("Atendimento por agendamento");
 
     private final String descricao;
 
