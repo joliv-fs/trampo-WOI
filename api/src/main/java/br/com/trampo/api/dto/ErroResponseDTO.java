@@ -3,7 +3,11 @@ package br.com.trampo.api.dto;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-public record ErroResponseDTO(LocalDateTime timestamp, int status, String mensagem, String path,
-        Map<String, String> campos) {
+import io.swagger.v3.oas.annotations.media.Schema;
+
+public record ErroResponseDTO(LocalDateTime timestamp, @Schema(example = "404") int status,
+                @Schema(example = "Profissional com ID 99 não encontrado.") String mensagem,
+                @Schema(example = "/profissionais/99") String path,
+                @Schema(description = "Erros por campo. Preenchido em validações e conflitos; nos demais casos, vazio.") Map<String, String> campos) {
 
 }
