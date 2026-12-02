@@ -1,13 +1,12 @@
-/**
- * Controles Anterior/Próxima. `pagina` começa em 0, como na API; só a exibição soma 1.
- * Não aparece quando há uma página só. `desabilitado` bloqueia os botões durante uma busca.
- */
-
 import { View, StyleSheet } from "react-native";
 
 import Botao from "./Botao";
 import Texto from "./Texto";
 
+/**
+ * Controles Anterior/Próxima. `pagina` começa em 0, como na API; só a exibição soma 1.
+ * Não aparece quando há uma página só. `desabilitado` bloqueia os botões durante uma busca.
+ */
 export default function Paginacao({
   pagina,
   totalPaginas,

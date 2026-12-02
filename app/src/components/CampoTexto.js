@@ -1,8 +1,3 @@
-/**
- * Campo de texto com rótulo, contador de caracteres (quando há maxLength) e borda vermelha em caso de erro.
- * Props não listadas (placeholder, keyboardType, onChangeText...) vão direto ao TextInput via `...resto`.
- */
-
 import { StyleSheet, TextInput } from "react-native";
 
 import CampoGrupo from "./CampoGrupo";
@@ -10,6 +5,10 @@ import CampoGrupo from "./CampoGrupo";
 import { BRANCO, ERRO, TEXTO_SUAVE } from "../constants/cores";
 import { FONTE } from "../constants/fontes";
 
+/**
+ * Campo de texto com rótulo, contador de caracteres (quando há maxLength) e borda vermelha em caso de erro.
+ * Props não listadas (placeholder, keyboardType, onChangeText...) vão direto ao TextInput via `...resto`.
+ */
 export default function CampoTexto({
   rotulo,
   valor,
@@ -30,7 +29,8 @@ export default function CampoTexto({
           multilinha && styles.multilinha,
           erro && styles.inputErro,
         ]}
-        value={valor} // Componente controlado: o valor vive no formulário pai
+        // o valor vive no formulário pai
+        value={valor}
         maxLength={maxLength}
         multiline={multilinha}
         placeholderTextColor={TEXTO_SUAVE}

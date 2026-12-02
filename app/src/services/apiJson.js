@@ -1,8 +1,7 @@
 /**
  * Cliente do json-server (porta 3000), usado para desenvolver o app sem a API Spring.
- * O json-server não tem filtro por texto sem acento, paginação nem validações como a API Spring,
- * então este arquivo as reproduz no cliente para devolver o mesmo formato de resposta.
  */
+
 import { API_URL } from "../config";
 import { ESPECIALIDADES } from "../constants/opcoes";
 import { somenteDigitos } from "../utils/texto";
@@ -17,6 +16,7 @@ const DESCRICAO_DISPONIBILIDADE = {
   AGENDAMENTO: "Atendimento por agendamento",
 };
 
+// converte falhas em ErroApi, igual ao apiSpring
 async function requisitar(caminho, opcoes) {
   let resposta;
 
@@ -45,7 +45,7 @@ async function requisitar(caminho, opcoes) {
 
 // MÉTODOS AUXILIARES
 
-// Equivalente cliente do TextoUtil.paraBusca da API: sem acento, minúsculas e espaços normalizados
+// Equivalente ao TextoUtil.paraBusca da API: sem acento, minúsculas e espaços normalizados
 function paraBusca(texto) {
   return (texto ?? "")
     .normalize("NFD")
@@ -67,7 +67,7 @@ function normalizar(p) {
   };
 }
 
-// Traz todos os registros: filtro e paginação acontecem em memória (aceitável para volume de teste)
+// Traz todos os registros, filtro e paginação acontecem em memória
 async function buscarTodos() {
   const lista = await requisitar("/profissionais");
   return lista.map(normalizar);
@@ -92,10 +92,9 @@ function dadosParaGravar(dados) {
 // Equivalente à checagem de unicidade do service; idIgnorado permite salvar o próprio registro na edição
 async function garantirNomeLivre(nomeExibicao, idIgnorado) {
   const todos = await buscarTodos();
-
-  // String(...) nas comparações de id: o json-server pode devolver id numérico ou texto
   const repetido = todos.some(
     (p) =>
+      // String(...) pois o json-server pode devolver id numérico ou texto
       String(p.id) !== String(idIgnorado) &&
       paraBusca(p.nomeExibicao) === paraBusca(nomeExibicao),
   );
@@ -106,7 +105,7 @@ async function garantirNomeLivre(nomeExibicao, idIgnorado) {
   }
 }
 
-// Simula buscarComFiltros + paginação do Spring. somenteAtivos: true = vitrine, false = gestão
+// Simula buscarComFiltros + paginação do Spring; somenteAtivos: true = vitrine, false = gestão
 async function listar(filtros, somenteAtivos) {
   const { nome, nomeExibicao, especialidade, disponibilidade, page, size } = {
     ...FILTROS_PADRAO,
@@ -152,6 +151,7 @@ export function listarProfissionais(filtros = {}) {
 export async function buscarProfissionalPorId(id) {
   const profissional = normalizar(await requisitar(`/profissionais/${id}`));
 
+  // anúncio pausado responde 404
   if (!profissional.anuncioAtivo) {
     throw new ErroApi(404, "Profissional não encontrado.");
   }

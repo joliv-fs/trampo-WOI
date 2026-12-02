@@ -1,5 +1,3 @@
-/** Cartão branco com título e ícone opcional, usado para agrupar campos de um formulário. */
-
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, View } from "react-native";
 
@@ -7,6 +5,7 @@ import { BRANCO, TEXTO, VERDE_ESCURO } from "../constants/cores";
 import { FONTE } from "../constants/fontes";
 import Texto from "./Texto";
 
+/** Cartão branco com título e ícone opcional, usado para agrupar campos de um formulário. */
 export default function Secao({ titulo, icone, children }) {
   return (
     <View style={styles.secao}>

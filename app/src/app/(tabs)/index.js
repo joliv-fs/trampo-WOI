@@ -17,7 +17,7 @@ import {
 } from "../../constants/cores";
 import { FONTE } from "../../constants/fontes";
 
-// Atalhos da home: [valor do enum Especialidade, rótulo curto, ícone Ionicons].
+// atalhos da home [valor do enum Especialidade, rótulo curto, ícone Ionicons].
 const CATEGORIAS = [
   ["ELETRICISTA", "Elétrica", "flash-outline"],
   ["ENCANADOR", "Hidráulica", "water-outline"],
