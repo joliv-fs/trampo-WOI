@@ -33,6 +33,10 @@ import br.com.trampo.api.service.ProfissionalService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Endpoints públicos da vitrine: cadastro e consulta de anúncios ativos.
+ * Não expõe dados privados (ver {@link ProfissionalPublicResponseDTO}).
+ */
 @Tag(name = "Profissionais (público)", description = "Vitrine: consulta de anúncios ativos e cadastro de novos profissionais")
 @RestController
 @RequestMapping("/profissionais")
@@ -60,6 +64,8 @@ public class ProfissionalController {
             @Parameter(description = "Parte do nome profissional (ignora acento e maiúsculas)", example = "joao") @RequestParam(required = false) String nomeExibicao,
             @RequestParam(required = false) Especialidade especialidade,
             @RequestParam(required = false) Disponibilidade disponibilidade,
+            // Valores padrão: 9 itens por página, ordem alfabética sem acento
+            // (nomeExibicaoBusca)
             @ParameterObject @PageableDefault(size = 9, sort = "nomeExibicaoBusca", direction = Sort.Direction.ASC) Pageable pageable) {
 
         return ResponseEntity.ok(service.listarProfissionais(nomeExibicao, especialidade,

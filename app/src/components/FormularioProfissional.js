@@ -1,16 +1,21 @@
+/**
+ * Formulário compartilhado entre cadastro e edição.
+ * Valida no aparelho antes de enviar; erros da API aparecem por campo ou como mensagem geral.
+ */
+
 import { useState } from "react";
 import { StyleSheet } from "react-native";
 
+import { DISPONIBILIDADES, ESPECIALIDADES } from "../constants/opcoes";
+import { somenteDigitos } from "../utils/texto";
 import Botao from "./Botao";
 import CampoGrupo from "./CampoGrupo";
 import CampoTexto from "./CampoTexto";
 import Secao from "./Secao";
 import SeletorOpcoes from "./SeletorOpcoes";
-import { DISPONIBILIDADES, ESPECIALIDADES } from "../constants/opcoes";
-import { somenteDigitos } from "../utils/texto";
 
-import Texto from "./Texto";
 import { ERRO } from "../constants/cores";
+import Texto from "./Texto";
 
 const VAZIO = {
   nome: "",
@@ -18,11 +23,13 @@ const VAZIO = {
   nomeExibicao: "",
   resumoProfissional: "",
   especialidade: "",
-  disponibilidade: "IMEDIATA",
+  disponibilidade: "IMEDIATA", // `disponibilidade` já começa preenchida, então nunca fica sem valor
 };
 
+// Mesma regex do ProfissionalRequestDTO da API; manter as duas iguais
 const REGEX_CONTATO = /^[1-9]{2}(9\d{8}|[2-5]\d{7})$/;
 
+// Validação prévia só poupa uma ida ao servidor; a API valida de novo e continua sendo a regra final
 function validar(v) {
   const erros = {};
 
@@ -56,6 +63,7 @@ export default function FormularioProfissional({
   const [enviando, setEnviando] = useState(false);
 
   function mudar(campo, valor) {
+    // Atualização pela função anterior: evita perder digitação quando dois campos mudam em sequência
     setValores((anterior) => ({ ...anterior, [campo]: valor }));
   }
 
@@ -78,7 +86,7 @@ export default function FormularioProfissional({
         disponibilidade: valores.disponibilidade,
       });
     } catch (e) {
-      setErros(e.campo || {});
+      setErros(e.campos || {});
       setErroGeral(e.message);
     } finally {
       setEnviando(false);

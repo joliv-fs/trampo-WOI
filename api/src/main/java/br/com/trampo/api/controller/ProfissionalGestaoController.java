@@ -33,6 +33,11 @@ import br.com.trampo.api.service.ProfissionalService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Endpoints administrativos: editar, pausar e excluir anúncios, com acesso aos
+ * dados privados. Alternativa para simular autenticação (não implementada
+ * atualmente).
+ */
 @Tag(name = "Gestão (administrativo)", description = "Edição, pausa e exclusão de anúncios, com acesso aos dados privados. "
         + "ATENÇÃO: ainda sem autenticação.")
 @RestController
@@ -68,6 +73,7 @@ public class ProfissionalGestaoController {
     @ApiResponse(responseCode = "204", description = "Disponibilidade alterada")
     @ApiResponse(responseCode = "400", description = "Valor de disponibilidade inválido ou ausente", content = @Content(schema = @Schema(implementation = ErroResponseDTO.class)))
     @ApiResponse(responseCode = "404", description = "Profissional não encontrado", content = @Content(schema = @Schema(implementation = ErroResponseDTO.class)))
+    // PATCH em vez de PUT: altera apenas um campo, sem reenviar o cadastro inteiro
     @PatchMapping("/{id}/disponibilidade")
     public ResponseEntity<Void> alterarDisponibilidade(
             @Parameter(description = "ID do profissional", example = "1") @PathVariable Long id,
@@ -99,6 +105,8 @@ public class ProfissionalGestaoController {
             @Parameter(description = "Parte do nome profissional (ignora acento e maiúsculas)", example = "joao") @RequestParam(required = false) String nomeExibicao,
             @RequestParam(required = false) Especialidade especialidade,
             @RequestParam(required = false) Disponibilidade disponibilidade,
+            // Diferente da vitrine, aqui a ordenação padrão é por nomeExibicao e a listagem
+            // inclui anúncios pausados
             @ParameterObject @PageableDefault(size = 9, sort = "nomeExibicao", direction = Sort.Direction.ASC) Pageable pageable) {
         return ResponseEntity
                 .ok(service.listarGestao(nome, nomeExibicao, especialidade, disponibilidade, pageable));

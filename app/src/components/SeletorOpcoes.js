@@ -1,3 +1,7 @@
+/**
+ * Conjunto de chips para escolher uma opção.
+ */
+
 import { ScrollView, StyleSheet, View } from "react-native";
 import Chip from "./Chip";
 

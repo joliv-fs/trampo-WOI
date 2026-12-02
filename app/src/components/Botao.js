@@ -1,8 +1,10 @@
+/**
+ * Botão padrão do app, com ícone opcional.
+ */
+
 import { Ionicons } from "@expo/vector-icons";
 import { ActivityIndicator, StyleSheet, TouchableOpacity } from "react-native";
 
-import Texto from "./Texto";
-import { FONTE } from "../constants/fontes";
 import {
   BRANCO,
   LINHO_SUAVE,
@@ -10,7 +12,10 @@ import {
   VERDE_ESCURO,
   VERDE_LIMAO,
 } from "../constants/cores";
+import { FONTE } from "../constants/fontes";
+import Texto from "./Texto";
 
+// Cada variante define cor de fundo e de texto; novas variantes entram só aqui
 const VARIANTES = {
   principal: { fundo: VERDE_ESCURO, texto: BRANCO },
   secundario: { fundo: LINHO_SUAVE, texto: TEXTO_ESCURO },
@@ -27,6 +32,7 @@ export default function Botao({
   style,
 }) {
   const cores = VARIANTES[variante];
+  // Bloqueado durante o carregamento evita envio duplo (toque repetido)
   const bloqueado = desabilitado || carregando;
 
   return (

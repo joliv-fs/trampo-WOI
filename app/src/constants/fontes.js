@@ -1,3 +1,8 @@
+/**
+ * Nomes das fontes, exatamente como registrados no carregamento (useFonts).
+ * Caprasimo é usada só na marca; Poppins no restante.
+ */
+
 export const FONTE = {
   marca: "Caprasimo_400Regular",
   regular: "Poppins_400Regular",

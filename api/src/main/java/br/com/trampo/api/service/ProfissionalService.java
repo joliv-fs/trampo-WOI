@@ -1,6 +1,5 @@
 package br.com.trampo.api.service;
 
-import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -24,10 +23,19 @@ import br.com.trampo.api.repository.ProfissionalRepository;
 import br.com.trampo.api.util.TextoUtil;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Regras de negócio dos profissionais: cadastro, edição, exclusão, pausa e
+ * consultas.
+ * Dividido em dois grupos de consulta: vitrine (só anúncios ativos, dados
+ * públicos)
+ * e gestão (todos os anúncios, dados privados).
+ */
 @Service
 @RequiredArgsConstructor
 public class ProfissionalService {
 
+    // Lista fechada de campos permitidos em sort. Impede ordenar por atributos que
+    // não devem ser expostos ou que não existem (o que geraria erro 500 no banco).
     private static final Set<String> CAMPOS_ORDENAVEIS = Set.of("id", "nomeExibicao", "nomeExibicaoBusca",
             "especialidade",
             "disponibilidade");
@@ -36,31 +44,44 @@ public class ProfissionalService {
     private final ProfissionalMapper mapper;
 
     // MÉTODOS AUXILIARES
+
+    // Converte texto vazio em null (filtro ignorado na consulta) e normaliza o
+    // restante para busca
     private String vazioParaNulo(String valor) {
         return (valor == null || valor.isBlank() ? null : TextoUtil.paraBusca(valor));
     }
 
+    // Mensagem compartilhada entre buscarEntidade e buscarPorId (vitrine) para que
+    // um anúncio pausado seja indistinguível de um ID inexistente
     private String mensagemNaoEncontrada(Long id) {
         return "Profissional com ID " + id + " não encontrado.";
     }
 
+    // Busca a entidade ou lança ResourceNotFoundException (404). Não considera
+    // anuncioAtivo.
     private Profissional buscarEntidade(Long id) {
         return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(mensagemNaoEncontrada(id)));
     }
 
+    // Fábrica do erro 409, reaproveitada no cadastro e na atualização
     private ConflictException conflitoNomeExibicao() {
         return new ConflictException("Nome profissional já está em uso.", "nomeExibicao");
     }
 
+    // Rejeita campos de ordenação fora da lista permitida, com resposta 400 clara
     private void validarOrdenacao(Pageable pageable) {
         pageable.getSort().forEach(ordem -> {
             if (!CAMPOS_ORDENAVEIS.contains(ordem.getProperty())) {
-                throw new RequisicaoInvalidaException("Campo de ordenação inválido: ' " + ordem.getProperty()
-                        + " '. Campos aceitos: " + String.join(", ", new TreeSet<>(CAMPOS_ORDENAVEIS)) + ".");
+                throw new RequisicaoInvalidaException("Campo de ordenação inválido: '" + ordem.getProperty()
+                        + "'. Campos aceitos: " + String.join(", ", new TreeSet<>(CAMPOS_ORDENAVEIS)) + ".");
             }
         });
     }
 
+    // Ponto único de consulta paginada: valida a ordenação, normaliza os filtros de
+    // texto
+    // e delega ao repository. incluirInativos diferencia gestão (true) de vitrine
+    // (false).
     private Page<Profissional> buscarPagina(String nome, String nomeExibicao, Especialidade especialidade,
             Disponibilidade disponibilidade, boolean incluirInativos, Pageable pageable) {
         validarOrdenacao(pageable);
@@ -68,8 +89,11 @@ public class ProfissionalService {
                 disponibilidade, incluirInativos, pageable);
     }
 
-    // CRUD
+    // Create Read Update Delete
 
+    // Checagem prévia da unicidade para devolver um 409 amigável. Em caso de duas
+    // requisições simultâneas, a constraint unique do banco é a garantia final
+    // (tratada em GlobalExceptionHandler.tratarIntegridade).
     @Transactional
     public ProfissionalResponseDTO cadastrarProfissional(ProfissionalRequestDTO dto) {
         if (repository.existsByNomeExibicaoBusca(TextoUtil.paraBusca(dto.nomeExibicao()))) {
@@ -79,6 +103,8 @@ public class ProfissionalService {
         return mapper.toResponse(repository.save(mapper.toEntity(dto)));
     }
 
+    // Usa ...AndIdNot para permitir salvar o próprio anúncio sem alterar o nome de
+    // exibição
     @Transactional
     public ProfissionalResponseDTO atualizarProfissional(Long id, ProfissionalRequestDTO dto) {
         Profissional profissional = buscarEntidade(id);
@@ -97,18 +123,24 @@ public class ProfissionalService {
         repository.delete(buscarEntidade(id));
     }
 
+    // Sem save(): dentro de @Transactional, a entidade já é monitorada e a
+    // alteração
+    // é gravada automaticamente ao final do método (dirty checking)
     @Transactional
     public void alterarDisponibilidade(Long id, Disponibilidade novaDisponibilidade) {
         buscarEntidade(id).setDisponibilidade(novaDisponibilidade);
     }
 
+    // Idem: gravado por dirty checking, sem save()
     @Transactional
     public void alterarAnuncioAtivo(Long id, boolean anuncioAtivo) {
         buscarEntidade(id).setAnuncioAtivo(anuncioAtivo);
     }
 
-    // MÉTODOS PÚBLICOS (usuário final)
+    // MÉTODOS PÚBLICOS (vitrine)
 
+    // Vitrine: nunca filtra por nome completo (dado privado) e exclui anúncios
+    // pausados
     @Transactional(readOnly = true)
     public PageResponse<ProfissionalPublicResponseDTO> listarProfissionais(String nomeExibicao,
             Especialidade especialidade, Disponibilidade disponibilidade, Pageable pageable) {
@@ -118,6 +150,8 @@ public class ProfissionalService {
         return PageResponse.de(pagina, pagina.getContent().stream().map(mapper::toPublicResponse).toList());
     }
 
+    // Anúncio pausado responde 404, como se não existisse (ver
+    // mensagemNaoEncontrada)
     @Transactional(readOnly = true)
     public ProfissionalPublicResponseDTO buscarPorId(Long id) {
         Profissional profissional = buscarEntidade(id);
@@ -130,6 +164,8 @@ public class ProfissionalService {
     }
 
     // MÉTODOS GESTÃO
+
+    // Gestão: aceita filtro por nome completo e inclui anúncios pausados
     @Transactional(readOnly = true)
     public PageResponse<ProfissionalResponseDTO> listarGestao(String nome, String nomeExibicao,
             Especialidade especialidade, Disponibilidade disponibilidade, Pageable pageable) {

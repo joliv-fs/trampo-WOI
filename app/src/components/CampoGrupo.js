@@ -1,8 +1,10 @@
+/** Estrutura comum dos campos: rótulo, contador opcional (ex.: "10/55"), conteúdo e mensagem de erro. */
+
 import { StyleSheet, View } from "react-native";
 
-import Texto from "./Texto";
+import { ERRO, TEXTO_SUAVE } from "../constants/cores";
 import { FONTE } from "../constants/fontes";
-import { ERRO } from "../constants/cores";
+import Texto from "./Texto";
 
 export default function CampoGrupo({ rotulo, erro, contador, children }) {
   return (
@@ -14,7 +16,7 @@ export default function CampoGrupo({ rotulo, erro, contador, children }) {
 
       {children}
 
-      {erro ? <Texto>{erro}</Texto> : null}
+      {erro ? <Texto style={styles.erro}>{erro}</Texto> : null}
     </View>
   );
 }
@@ -31,11 +33,11 @@ const styles = StyleSheet.create({
   rotulo: {
     fontSize: 13,
     fontFamily: FONTE.semibold,
-    color: "#333",
+    color: "TEXTO_MEDIO",
   },
   contador: {
     fontSize: 12,
-    color: "#888",
+    color: TEXTO_SUAVE,
   },
   erro: {
     marginTop: 4,

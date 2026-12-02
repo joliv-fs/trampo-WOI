@@ -1,3 +1,8 @@
+/**
+ * Lista pública de anúncios com busca por nome, filtros e paginação.
+ * Também recebe, por parâmetro de rota, uma especialidade vinda dos atalhos da home.
+ */
+
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
@@ -13,11 +18,18 @@ import SeletorOpcoes from "../../components/SeletorOpcoes";
 import StatusArea from "../../components/StatusArea";
 
 import Texto from "../../components/Texto";
-import { VERDE_ESCURO } from "../../constants/cores";
+import {
+  BRANCO,
+  TEXTO_MEDIO,
+  TEXTO_SUAVE,
+  VERDE_ESCURO,
+} from "../../constants/cores";
 import { FONTE } from "../../constants/fontes";
 
+// Menor que o padrão da API (9) para que a lista caiba melhor na tela
 const TAMANHO_PAGINA = 5;
 
+// "TODOS"/"TODAS" só existem no app: representam "sem filtro" e nunca são enviados à API
 const FILTRO_DISPONIBILIDADE = [["TODOS", "Todos"], ...DISPONIBILIDADES];
 const FILTRO_ESPECIALIDADE = [["TODAS", "Todas"], ...ESPECIALIDADES];
 
@@ -37,8 +49,11 @@ export default function TelaVitrine() {
   const [disponibilidade, setDisponibilidade] = useState("TODOS");
   const [especialidade, setEspecialidade] = useState("TODAS");
 
+  // Contador de requisições: só a resposta da busca mais recente atualiza a tela.
+  // Evita que uma resposta antiga e lenta sobrescreva uma mais nova (ex.: digitação rápida)
   const requisicaoAtual = useRef(0);
 
+  // Aplica a categoria vinda da home. `t` está nas dependências para reagir a toques repetidos
   useEffect(() => {
     if (especialidadeInicial) {
       setEspecialidade(especialidadeInicial);
@@ -68,7 +83,7 @@ export default function TelaVitrine() {
       setPaginaAtual(dados.pagina);
       setTotalPaginas(dados.totalPaginas);
       setTotalElementos(dados.totalElementos);
-    } catch (e) {
+    } catch {
       if (idDestaRequisicao === requisicaoAtual.current) {
         setErro("Não foi possível carregar os profissionais.");
       }
@@ -79,19 +94,22 @@ export default function TelaVitrine() {
     }
   }
 
+  // Debounce: espera 400 ms sem mudanças antes de buscar, evitando uma requisição por letra digitada.
+  // Qualquer mudança de filtro volta para a página 0.
   useEffect(() => {
     const temporizador = setTimeout(() => carregarPagina(0), 400);
     return () => clearTimeout(temporizador);
   }, [busca, disponibilidade, especialidade]);
 
   return (
+    // Sem rolagem no MoldeTela: a FlatList cuida da própria rolagem (e a paginação fica no rodapé dela)
     <MoldeTela>
       <View style={styles.busca}>
         <Ionicons name="search" size={20} color={VERDE_ESCURO} />
         <TextInput
           style={styles.buscaInput}
           placeholder="Buscar por profissional..."
-          placeholderTextColor="#8A8A8A"
+          placeholderTextColor={TEXTO_SUAVE}
           value={busca}
           onChangeText={setBusca}
         />
@@ -159,7 +177,7 @@ const styles = StyleSheet.create({
   busca: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: BRANCO,
     marginHorizontal: 16,
     paddingHorizontal: 14,
     height: 48,
@@ -183,12 +201,12 @@ const styles = StyleSheet.create({
   tituloFiltro: {
     fontSize: 13,
     fontFamily: FONTE.semibold,
-    color: "#333",
+    color: TEXTO_MEDIO,
     marginBottom: 8,
   },
   contador: {
     fontSize: 12,
-    color: "#888",
+    color: TEXTO_SUAVE,
   },
   chips: {
     paddingHorizontal: 16,
@@ -200,9 +218,6 @@ const styles = StyleSheet.create({
   vazio: {
     textAlign: "center",
     marginTop: 32,
-    color: "#888",
-  },
-  rodape: {
-    marginVertical: 16,
+    color: TEXTO_SUAVE,
   },
 });

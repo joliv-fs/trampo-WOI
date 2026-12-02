@@ -1,3 +1,8 @@
+/**
+ * Área do profissional: prévia do anúncio, botão para pausar/reativar e edição dos dados.
+ * Sem login: o anúncio é identificado pelo ID salvo no aparelho (MeuPerfilContext).
+ */
+
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback } from "react";
 import { StyleSheet, Switch, View } from "react-native";
@@ -19,10 +24,15 @@ import Secao from "../../components/Secao";
 import StatusArea from "../../components/StatusArea";
 
 import Texto from "../../components/Texto";
+import {
+  TEXTO_MEDIO,
+  TEXTO_SECUNDARIO,
+  VERDE_ESCURO,
+  VERDE_LIMAO,
+} from "../../constants/cores";
 import { FONTE } from "../../constants/fontes";
-import { VERDE_ESCURO, VERDE_LIMAO } from "../../constants/cores";
 
-export default function TelaPerfil({ navigation }) {
+export default function TelaPerfil() {
   const router = useRouter();
   const { meuId } = useMeuPerfil();
 
@@ -34,6 +44,7 @@ export default function TelaPerfil({ navigation }) {
     carregar,
   } = useCarregar(() => buscarProfissionalGestaoPorId(meuId), [meuId]);
 
+  // Recarrega sempre que a aba ganha foco, para refletir mudanças feitas em outras telas
   useFocusEffect(
     useCallback(() => {
       if (meuId) carregar();
@@ -49,12 +60,14 @@ export default function TelaPerfil({ navigation }) {
   async function alternarAnuncio(ativo) {
     try {
       await alterarAnuncioAtivo(meuId, ativo);
+      // evita nova requisição só para refletir o interruptor
       setPerfil((anterior) => ({ ...anterior, anuncioAtivo: ativo }));
     } catch (e) {
       aviso("Erro", e.message);
     }
   }
 
+  // Sem meuId: o usuário ainda não anunciou, então mostra o convite para cadastrar
   if (!meuId) {
     return (
       <MoldeTela rolavel>
@@ -72,9 +85,21 @@ export default function TelaPerfil({ navigation }) {
     );
   }
 
+  // Se o anúncio salvo foi apagado do banco, esquece o ID para voltar ao estado "sem anúncio"
+  useCarregar(async () => {
+    try {
+      return await buscarProfissionalGestaoPorId(meuId);
+    } catch (e) {
+      if (e.status === 404) await limparId();
+      throw e;
+    }
+  }, [meuId]);
+
   return (
     <MoldeTela rolavel>
       <StatusArea
+        // `carregando && !perfil`: o spinner só aparece na primeira carga; ao voltar para a aba,
+        // o conteúdo continua visível enquanto atualiza
         carregando={carregando && !perfil}
         erro={erro}
         aoTentarNovamente={carregar}
@@ -118,12 +143,12 @@ const styles = StyleSheet.create({
   subtitulo: {
     fontSize: 13,
     fontFamily: FONTE.semibold,
-    color: "#333",
+    color: TEXTO_MEDIO,
     marginBottom: 8,
   },
   texto: {
     fontSize: 14,
-    color: "#444",
+    color: TEXTO_SECUNDARIO,
     flex: 1,
   },
   linhaSwitch: {

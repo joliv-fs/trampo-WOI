@@ -1,3 +1,8 @@
+/**
+ * Cliente do json-server (porta 3000), usado para desenvolver o app sem a API Spring.
+ * O json-server não tem filtro por texto sem acento, paginação nem validações como a API Spring,
+ * então este arquivo as reproduz no cliente para devolver o mesmo formato de resposta.
+ */
 import { API_URL } from "../config";
 import { ESPECIALIDADES } from "../constants/opcoes";
 import { somenteDigitos } from "../utils/texto";
@@ -5,6 +10,7 @@ import { ErroApi } from "./apiSpring";
 
 const FILTROS_PADRAO = { page: 0, size: 9 };
 
+// Mapas de código -> texto exibido, pois o json-server guarda só o código (a API Spring envia a descrição pronta)
 const DESCRICAO_ESPECIALIDADE = Object.fromEntries(ESPECIALIDADES);
 const DESCRICAO_DISPONIBILIDADE = {
   IMEDIATA: "Atendimento imediato",
@@ -39,6 +45,7 @@ async function requisitar(caminho, opcoes) {
 
 // MÉTODOS AUXILIARES
 
+// Equivalente cliente do TextoUtil.paraBusca da API: sem acento, minúsculas e espaços normalizados
 function paraBusca(texto) {
   return (texto ?? "")
     .normalize("NFD")
@@ -48,6 +55,7 @@ function paraBusca(texto) {
     .trim();
 }
 
+// Completa o registro com os campos que a API Spring já enviaria prontos
 function normalizar(p) {
   return {
     ...p,
@@ -59,6 +67,7 @@ function normalizar(p) {
   };
 }
 
+// Traz todos os registros: filtro e paginação acontecem em memória (aceitável para volume de teste)
 async function buscarTodos() {
   const lista = await requisitar("/profissionais");
   return lista.map(normalizar);
@@ -80,8 +89,11 @@ function dadosParaGravar(dados) {
   };
 }
 
+// Equivalente à checagem de unicidade do service; idIgnorado permite salvar o próprio registro na edição
 async function garantirNomeLivre(nomeExibicao, idIgnorado) {
   const todos = await buscarTodos();
+
+  // String(...) nas comparações de id: o json-server pode devolver id numérico ou texto
   const repetido = todos.some(
     (p) =>
       String(p.id) !== String(idIgnorado) &&
@@ -94,6 +106,7 @@ async function garantirNomeLivre(nomeExibicao, idIgnorado) {
   }
 }
 
+// Simula buscarComFiltros + paginação do Spring. somenteAtivos: true = vitrine, false = gestão
 async function listar(filtros, somenteAtivos) {
   const { nome, nomeExibicao, especialidade, disponibilidade, page, size } = {
     ...FILTROS_PADRAO,
@@ -129,7 +142,9 @@ async function listar(filtros, somenteAtivos) {
   };
 }
 
-// MÉTODOS PÚBLICOS
+// MÉTODOS PÚBLICOS (vitrine)
+
+// força nome = undefined, pois o nome completo é dado privado
 export function listarProfissionais(filtros = {}) {
   return listar({ ...filtros, nome: undefined }, true);
 }
@@ -155,6 +170,7 @@ export async function cadastrarProfissional(dados) {
 }
 
 // MÉTODOS GESTÃO
+
 export function listarProfissionaisGestao(filtros = {}) {
   return listar(filtros, false);
 }
@@ -163,6 +179,7 @@ export async function buscarProfissionalGestaoPorId(id) {
   return normalizar(await requisitar(`/profissionais/${id}`));
 }
 
+// Equivale ao PUT da API Spring, mas via PATCH, pois o json-server substituiria o registro inteiro com PUT
 export async function atualizarProfissional(id, dados) {
   await garantirNomeLivre(dados.nomeExibicao, id);
 
@@ -188,6 +205,7 @@ export async function alterarAnuncioAtivo(id, anuncioAtivo) {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
+      // Aceita também a string "true", pois o valor pode chegar de parâmetros de rota
       anuncioAtivo: anuncioAtivo === true || anuncioAtivo === "true",
     }),
   });

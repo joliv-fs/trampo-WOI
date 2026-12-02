@@ -22,10 +22,20 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import tools.jackson.databind.exc.InvalidFormatException;
 
+/**
+ * Centraliza o tratamento de erros e converte exceções em
+ * {@link ErroResponseDTO}.
+ * Evita try/catch nos controllers e garante respostas consistentes.
+ */
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    // ResourceNotFoundException
+    /**
+     * Lançada quando o recurso não existe (ou está pausado na vitrine). Resulta em
+     * HTTP 404.
+     */
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErroResponseDTO> tratarNaoEncontrado(ResourceNotFoundException ex,
             HttpServletRequest request) {
@@ -40,6 +50,7 @@ public class GlobalExceptionHandler {
         Map<String, String> campos = new LinkedHashMap<>();
 
         for (FieldError erroCampo : ex.getBindingResult().getFieldErrors()) {
+            // Une mensagens quando um mesmo campo falha em mais de uma validação
             campos.merge(erroCampo.getField(), erroCampo.getDefaultMessage(), (a, b) -> a + " " + b);
         }
 
@@ -49,7 +60,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErroResponseDTO> tratarJsonInvalido(HttpMessageNotReadableException ex,
             HttpServletRequest request) {
-
+        // Enum inválido no corpo JSON: informa o campo e lista os valores aceitos
         if (ex.getCause() instanceof InvalidFormatException ife
                 && ife.getTargetType() != null
                 && ife.getTargetType().isEnum()) {
@@ -90,12 +101,22 @@ public class GlobalExceptionHandler {
         return montar(HttpStatus.BAD_REQUEST, mensagem, Map.of(ex.getParameterName(), mensagem), request);
     }
 
+    // RequisicaoInvalidaException
+    /**
+     * Lançada por regras de entrada que a Bean Validation não cobre (ex.: campo de
+     * ordenação inválido). Resulta em HTTP 400.
+     */
     @ExceptionHandler(RequisicaoInvalidaException.class)
     public ResponseEntity<ErroResponseDTO> tratarRequisicaoInvalida(RequisicaoInvalidaException ex,
             HttpServletRequest request) {
         return montar(HttpStatus.BAD_REQUEST, ex.getMessage(), Map.of(), request);
     }
 
+    // ConflictException
+    /**
+     * Lançada em conflito de regra de negócio, como nome profissional duplicado.
+     * Resulta em HTTP 409.
+     */
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<ErroResponseDTO> tratarConflito(ConflictException ex, HttpServletRequest request) {
         Map<String, String> campos = ex.getCampo() == null ? Map.of() : Map.of(ex.getCampo(), ex.getMessage());
@@ -103,6 +124,8 @@ public class GlobalExceptionHandler {
         return montar(HttpStatus.CONFLICT, ex.getMessage(), campos, request);
     }
 
+    // Rede de segurança para violações de banco (ex.: unique constraint) que
+    // escaparam da checagem do service
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErroResponseDTO> tratarIntegridade(DataIntegrityViolationException ex,
             HttpServletRequest request) {
@@ -112,6 +135,8 @@ public class GlobalExceptionHandler {
                 Map.of(), request);
     }
 
+    // Fallback: registra o stack trace no log, mas devolve mensagem genérica (sem
+    // vazar detalhes internos)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErroResponseDTO> tratarGenerico(Exception ex, HttpServletRequest request) {
         log.error("Erro inesperado em {}", request.getRequestURI(), ex);

@@ -1,3 +1,5 @@
+/** Tela de cadastro. Após criar o anúncio, guarda o ID no aparelho e leva o usuário ao Perfil. */
+
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { StyleSheet } from "react-native";
@@ -6,19 +8,26 @@ import { useMeuPerfil } from "../../context/MeuPerfilContext";
 import { cadastrarProfissional } from "../../services/api";
 import { aviso } from "../../utils/aviso";
 
-import MoldeTela from "../../components/MoldeTela";
 import FormularioProfissional from "../../components/FormularioProfissional";
+import MoldeTela from "../../components/MoldeTela";
 
 import Texto from "../../components/Texto";
+import {
+  TEXTO,
+  TEXTO_SECUNDARIO,
+  VERDE_ESCURO,
+  VERDE_LIMAO,
+} from "../../constants/cores";
 import { FONTE } from "../../constants/fontes";
-import { VERDE_ESCURO, VERDE_LIMAO } from "../../constants/cores";
 
 export default function TelaAnunciar() {
   const router = useRouter();
   const { salvarId } = useMeuPerfil();
 
+  // Mudar a `key` recria o formulário e limpa os campos após o cadastro
   const [chave, setChave] = useState(0);
 
+  // Se der erro, a exceção sobe para o formulário, que mostra a mensagem.
   async function cadastrar(dados) {
     const criado = await cadastrarProfissional(dados);
     await salvarId(criado.id);
@@ -64,11 +73,11 @@ const styles = StyleSheet.create({
   titulo: {
     fontSize: 26,
     fontFamily: FONTE.bold,
-    color: "#1F1F1F",
+    color: TEXTO,
   },
   subtitulo: {
     fontSize: 14,
-    color: "#555",
+    color: TEXTO_SECUNDARIO,
     marginTop: 4,
     marginBottom: 20,
   },

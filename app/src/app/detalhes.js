@@ -1,3 +1,4 @@
+/** Detalhes de um anúncio, com resumo completo. O ID chega pela rota (/detalhes?id=...). */
 import { useEffect } from "react";
 import { useLocalSearchParams } from "expo-router";
 
@@ -23,6 +24,7 @@ export default function TelaDetalhes() {
   }, [carregar]);
 
   return (
+    // Sem cabeçalho do MoldeTela: o título "Detalhes" já vem do Stack (ver app/_layout.js)
     <MoldeTela rolavel comCabecalho={false}>
       <StatusArea
         carregando={carregando}

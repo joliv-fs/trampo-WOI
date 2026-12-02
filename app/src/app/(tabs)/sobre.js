@@ -4,7 +4,9 @@ import MoldeTela from "../../components/MoldeTela";
 import Secao from "../../components/Secao";
 
 import Texto from "../../components/Texto";
+import { TEXTO_SECUNDARIO, TEXTO_SUAVE } from "../../constants/cores";
 
+// Conteúdo institucional: [título, ícone, texto].
 const TOPICOS = [
   [
     "O que é o Trampô",
@@ -41,12 +43,12 @@ export default function TelaSobre() {
 const styles = StyleSheet.create({
   texto: {
     fontSize: 14,
-    color: "#444",
+    color: TEXTO_SECUNDARIO,
     lineHeight: 21,
   },
   versao: {
     textAlign: "center",
     fontSize: 12,
-    color: "#888",
+    color: TEXTO_SUAVE,
   },
 });

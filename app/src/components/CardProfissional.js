@@ -1,17 +1,23 @@
+/**
+ * Cartão de anúncio, usado na vitrine, na gestão e na prévia do perfil.
+ */
+
 import { StyleSheet, View } from "react-native";
 
-import Botao from "./Botao";
 import { abrirWhatsApp } from "../utils/whatsapp";
+import Botao from "./Botao";
 
-import Texto from "./Texto";
-import { FONTE } from "../constants/fontes";
 import {
   BRANCO,
   LINHO_SUAVE,
   TEXTO,
   TEXTO_ESCURO,
+  TEXTO_SECUNDARIO,
+  TEXTO_TERCIARIO,
   VERDE_LIMAO,
 } from "../constants/cores";
+import { FONTE } from "../constants/fontes";
+import Texto from "./Texto";
 
 export default function CardProfissional({
   profissional,
@@ -19,7 +25,7 @@ export default function CardProfissional({
   previa = false,
   resumoCompleto = false,
 }) {
-  const imediata = profissional.disponibilidade === "IMEDIATA";
+  const imediata = profissional.disponibilidade === "IMEDIATA"; // Etiqueta verde-limão destaca quem atende de imediato
 
   return (
     <View style={styles.card}>
@@ -93,12 +99,12 @@ const styles = StyleSheet.create({
   },
   especialidade: {
     fontSize: 13,
-    color: "#666",
+    color: TEXTO_TERCIARIO,
     marginTop: 2,
   },
   descricao: {
     fontSize: 14,
-    color: "#444",
+    color: TEXTO_SECUNDARIO,
     lineHeight: 20,
     marginBottom: 14,
   },

@@ -1,8 +1,10 @@
+/** Botão em formato de pílula, usado em seletores e filtros. `selecionado` destaca a opção ativa. */
+
 import { StyleSheet, TouchableOpacity } from "react-native";
 
-import Texto from "./Texto";
-import { FONTE } from "../constants/fontes";
 import { BRANCO, LINHO_SUAVE, VERDE_ESCURO } from "../constants/cores";
+import { FONTE } from "../constants/fontes";
+import Texto from "./Texto";
 
 export default function Chip({ texto, selecionado, aoPressionar }) {
   return (
@@ -31,7 +33,7 @@ const styles = StyleSheet.create({
   },
   chipTexto: {
     fontSize: 13,
-    color: "#333",
+    color: "TEXTO_MEDIO",
   },
   chipTextoSelecionado: {
     color: BRANCO,
