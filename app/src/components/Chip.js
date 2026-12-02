@@ -1,11 +1,10 @@
-/** Botão em formato de pílula, usado em seletores e filtros. `selecionado` destaca a opção ativa. */
-
 import { StyleSheet, TouchableOpacity } from "react-native";
 
 import { BRANCO, LINHO_SUAVE, VERDE_ESCURO } from "../constants/cores";
 import { FONTE } from "../constants/fontes";
 import Texto from "./Texto";
 
+/** Botão em formato de pílula, usado em seletores e filtros. `selecionado` destaca a opção ativa. */
 export default function Chip({ texto, selecionado, aoPressionar }) {
   return (
     <TouchableOpacity

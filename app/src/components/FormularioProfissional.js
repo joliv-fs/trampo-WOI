@@ -1,8 +1,3 @@
-/**
- * Formulário compartilhado entre cadastro e edição.
- * Valida no aparelho antes de enviar; erros da API aparecem por campo ou como mensagem geral.
- */
-
 import { useState } from "react";
 import { StyleSheet } from "react-native";
 
@@ -23,13 +18,14 @@ const VAZIO = {
   nomeExibicao: "",
   resumoProfissional: "",
   especialidade: "",
-  disponibilidade: "IMEDIATA", // `disponibilidade` já começa preenchida, então nunca fica sem valor
+  // `disponibilidade` já começa preenchida, então nunca fica sem valor
+  disponibilidade: "IMEDIATA",
 };
 
-// Mesma regex do ProfissionalRequestDTO da API; manter as duas iguais
+// Mesma regex do ProfissionalRequestDTO da API
 const REGEX_CONTATO = /^[1-9]{2}(9\d{8}|[2-5]\d{7})$/;
 
-// Validação prévia só poupa uma ida ao servidor; a API valida de novo e continua sendo a regra final
+// Validação prévia; a API valida de novo e continua sendo a regra final
 function validar(v) {
   const erros = {};
 
@@ -52,6 +48,10 @@ function validar(v) {
   return erros;
 }
 
+/**
+ * Formulário compartilhado entre cadastro e edição.
+ * Valida no aparelho antes de enviar; erros da API aparecem por campo ou como mensagem geral.
+ */
 export default function FormularioProfissional({
   inicial,
   textoBotao,
@@ -63,7 +63,7 @@ export default function FormularioProfissional({
   const [enviando, setEnviando] = useState(false);
 
   function mudar(campo, valor) {
-    // Atualização pela função anterior: evita perder digitação quando dois campos mudam em sequência
+    // Atualização pela função anterior, evita perder digitação quando dois campos mudam em sequência
     setValores((anterior) => ({ ...anterior, [campo]: valor }));
   }
 
@@ -86,6 +86,7 @@ export default function FormularioProfissional({
         disponibilidade: valores.disponibilidade,
       });
     } catch (e) {
+      // traz o erro por campo
       setErros(e.campos || {});
       setErroGeral(e.message);
     } finally {

@@ -6,7 +6,7 @@ import Secao from "../../components/Secao";
 import Texto from "../../components/Texto";
 import { TEXTO_SECUNDARIO, TEXTO_SUAVE } from "../../constants/cores";
 
-// Conteúdo institucional: [título, ícone, texto].
+// conteúdo institucional
 const TOPICOS = [
   [
     "O que é o Trampô",
@@ -25,6 +25,7 @@ const TOPICOS = [
   ],
 ];
 
+/** Tela institucional: o que é o Trampô, para quem serve e como os dados são tratados. */
 export default function TelaSobre() {
   return (
     <MoldeTela rolavel>

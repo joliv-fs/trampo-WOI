@@ -1,7 +1,3 @@
-/**
- * Cartão de anúncio, usado na vitrine, na gestão e na prévia do perfil.
- */
-
 import { StyleSheet, View } from "react-native";
 
 import { abrirWhatsApp } from "../utils/whatsapp";
@@ -19,13 +15,17 @@ import {
 import { FONTE } from "../constants/fontes";
 import Texto from "./Texto";
 
+/**
+ * Cartão de anúncio, usado na vitrine, na gestão e na prévia do perfil.
+ */
 export default function CardProfissional({
   profissional,
   aoVerDetalhes,
   previa = false,
   resumoCompleto = false,
 }) {
-  const imediata = profissional.disponibilidade === "IMEDIATA"; // Etiqueta verde-limão destaca quem atende de imediato
+  // Etiqueta verde-limão destaca quem atende de imediato
+  const imediata = profissional.disponibilidade === "IMEDIATA";
 
   return (
     <View style={styles.card}>

@@ -1,8 +1,3 @@
-/**
- * Layout raiz: carrega as fontes, disponibiliza o contexto "meu perfil" e define a navegação em pilha.
- * As abas ficam em (tabs); "detalhes" abre por cima, com cabeçalho nativo.
- */
-
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
@@ -17,6 +12,10 @@ import { FONTE } from "../constants/fontes";
 
 import { MeuPerfilProvider } from "../context/MeuPerfilContext";
 
+/**
+ * Layout raiz: carrega as fontes, disponibiliza o contexto "meu perfil" e define a navegação em pilha.
+ * As abas ficam em (tabs); "detalhes" abre por cima, com cabeçalho nativo.
+ */
 export default function Layout() {
   const [fontesCarregadas, erroFonte] = useFonts({
     Caprasimo_400Regular,

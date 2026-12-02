@@ -1,10 +1,10 @@
-/**
- * Conjunto de chips para escolher uma opção.
- */
-
 import { ScrollView, StyleSheet, View } from "react-native";
 import Chip from "./Chip";
 
+/**
+ * Conjunto de chips para escolher uma opção.
+ * pares [valor, texto], como em constants/opcoes.js; true = uma linha com rolagem horizontal (filtros); alse = chips quebram em várias linhas (formulário)
+ */
 export default function SeletorOpcoes({
   opcoes,
   valor,

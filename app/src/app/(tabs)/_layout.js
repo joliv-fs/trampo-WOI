@@ -4,7 +4,7 @@ import { Tabs } from "expo-router";
 import { FUNDO, VERDE_ESCURO } from "../../constants/cores";
 import { FONTE } from "../../constants/fontes";
 
-// Fábrica de opções: evita repetir título e ícone em cada aba
+// evita repetir título e ícone em cada aba
 const aba = (titulo, icone) => ({
   title: titulo,
   tabBarIcon: ({ color, size }) => (

@@ -1,5 +1,3 @@
-/** Tela de cadastro. Após criar o anúncio, guarda o ID no aparelho e leva o usuário ao Perfil. */
-
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { StyleSheet } from "react-native";
@@ -20,6 +18,7 @@ import {
 } from "../../constants/cores";
 import { FONTE } from "../../constants/fontes";
 
+/** Tela de cadastro. Após criar o anúncio, guarda o ID no aparelho e leva o usuário ao Perfil. */
 export default function TelaAnunciar() {
   const router = useRouter();
   const { salvarId } = useMeuPerfil();

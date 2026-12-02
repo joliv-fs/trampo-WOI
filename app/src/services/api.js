@@ -1,11 +1,12 @@
-import { USAR_JSON_SERVER } from "../config";
-import * as spring from "./apiSpring";
-import * as json from "./apiJson";
-
 /**
  * Ponto de entrada único da comunicação com o back-end.
  * Escolhe a implementação (json-server ou Spring) conforme USAR_JSON_SERVER;
  */
+
+import { USAR_JSON_SERVER } from "../config";
+import * as spring from "./apiSpring";
+import * as json from "./apiJson";
+
 const api = USAR_JSON_SERVER ? json : spring;
 
 // ErroApi vem do apiSpring e é reaproveitada pelo apiJson, para que as telas tratem erros do mesmo jeito nos dois back-ends

@@ -1,7 +1,3 @@
-/**
- * Botão padrão do app, com ícone opcional.
- */
-
 import { Ionicons } from "@expo/vector-icons";
 import { ActivityIndicator, StyleSheet, TouchableOpacity } from "react-native";
 
@@ -22,6 +18,9 @@ const VARIANTES = {
   destaque: { fundo: VERDE_LIMAO, texto: TEXTO_ESCURO },
 };
 
+/**
+ * Botão padrão do app, com ícone opcional.
+ */
 export default function Botao({
   texto,
   aoPressionar,
@@ -31,7 +30,8 @@ export default function Botao({
   desabilitado = false,
   style,
 }) {
-  const cores = VARIANTES[variante];
+  // Variante desconhecida (ex.: erro de digitação) cai no estilo principal em vez de quebrar o app
+  const cores = VARIANTES[variante] ?? VARIANTES.principal;
   // Bloqueado durante o carregamento evita envio duplo (toque repetido)
   const bloqueado = desabilitado || carregando;
 

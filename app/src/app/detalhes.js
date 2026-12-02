@@ -1,4 +1,3 @@
-/** Detalhes de um anúncio, com resumo completo. O ID chega pela rota (/detalhes?id=...). */
 import { useEffect } from "react";
 import { useLocalSearchParams } from "expo-router";
 
@@ -9,6 +8,7 @@ import CardProfissional from "../components/CardProfissional";
 
 import { buscarProfissionalPorId } from "../services/api";
 
+/** Detalhes de um anúncio, com resumo completo. O ID chega pela rota (/detalhes?id=...). */
 export default function TelaDetalhes() {
   const { id } = useLocalSearchParams();
 
@@ -24,7 +24,7 @@ export default function TelaDetalhes() {
   }, [carregar]);
 
   return (
-    // Sem cabeçalho do MoldeTela: o título "Detalhes" já vem do Stack (ver app/_layout.js)
+    // Sem cabeçalho do MoldeTela pois o título "Detalhes" já vem do Stack (ver app/_layout.js)
     <MoldeTela rolavel comCabecalho={false}>
       <StatusArea
         carregando={carregando}

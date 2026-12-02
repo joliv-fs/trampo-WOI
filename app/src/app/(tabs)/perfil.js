@@ -1,8 +1,3 @@
-/**
- * Área do profissional: prévia do anúncio, botão para pausar/reativar e edição dos dados.
- * Sem login: o anúncio é identificado pelo ID salvo no aparelho (MeuPerfilContext).
- */
-
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback } from "react";
 import { StyleSheet, Switch, View } from "react-native";
@@ -32,9 +27,13 @@ import {
 } from "../../constants/cores";
 import { FONTE } from "../../constants/fontes";
 
+/**
+ * Área do profissional: prévia do anúncio, botão para pausar/reativar e edição dos dados.
+ * Sem login: o anúncio é identificado pelo ID salvo no aparelho (MeuPerfilContext).
+ */
 export default function TelaPerfil() {
   const router = useRouter();
-  const { meuId } = useMeuPerfil();
+  const { meuId, limparId } = useMeuPerfil();
 
   const {
     dados: perfil,
@@ -42,7 +41,15 @@ export default function TelaPerfil() {
     carregando,
     erro,
     carregar,
-  } = useCarregar(() => buscarProfissionalGestaoPorId(meuId), [meuId]);
+  } = useCarregar(async () => {
+    try {
+      return await buscarProfissionalGestaoPorId(meuId);
+    } catch (e) {
+      // Se o anúncio salvo foi apagado do banco, esquece o ID para voltar ao estado "sem anúncio"
+      if (e.status === 404) await limparId();
+      throw e;
+    }
+  }, [meuId]);
 
   // Recarrega sempre que a aba ganha foco, para refletir mudanças feitas em outras telas
   useFocusEffect(
@@ -67,13 +74,14 @@ export default function TelaPerfil() {
     }
   }
 
-  // Sem meuId: o usuário ainda não anunciou, então mostra o convite para cadastrar
+  // quando não há meuId, ou seja, o usuário ainda não anunciou, mostra o convite para se cadastrar
   if (!meuId) {
     return (
       <MoldeTela rolavel>
         <Secao titulo="Você ainda não tem um anúncio" icone="person-outline">
           <Texto style={styles.texto}>
-            Crie seu anúncio para aparecer na vitrine e receber contatos.
+            Crie um para aparecer na vitrine e receber contatos de clientes
+            interessados.
           </Texto>
           <Botao
             texto="Anunciar agora"
@@ -85,21 +93,10 @@ export default function TelaPerfil() {
     );
   }
 
-  // Se o anúncio salvo foi apagado do banco, esquece o ID para voltar ao estado "sem anúncio"
-  useCarregar(async () => {
-    try {
-      return await buscarProfissionalGestaoPorId(meuId);
-    } catch (e) {
-      if (e.status === 404) await limparId();
-      throw e;
-    }
-  }, [meuId]);
-
   return (
     <MoldeTela rolavel>
       <StatusArea
-        // `carregando && !perfil`: o spinner só aparece na primeira carga; ao voltar para a aba,
-        // o conteúdo continua visível enquanto atualiza
+        // `carregando && !perfil` faz com que o spinner só apareã na primeira carga; ao voltar para a aba, o conteúdo continua visível enquanto atualiza
         carregando={carregando && !perfil}
         erro={erro}
         aoTentarNovamente={carregar}

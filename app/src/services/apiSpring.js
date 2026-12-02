@@ -5,12 +5,11 @@
 import { API_URL } from "../config";
 import { somenteDigitos } from "../utils/texto";
 
+// Valores padrão de paginação via API (a vitrine do app envia o próprio tamanho)
 const FILTROS_PADRAO = { page: 0, size: 9 };
 
 /**
  * Erro padrão da camada de API.
- * @property {number} status código HTTP (0 = sem conexão com o servidor)
- * @property {Object} campos mensagens por campo, vindas da validação da API ({} se não houver)
  */
 export class ErroApi extends Error {
   constructor(status, mensagem, campos = {}) {
@@ -36,8 +35,8 @@ async function requisitar(caminho, opcoes) {
     throw new ErroApi(0, "Não foi possível conectar à API. Ela está rodando?");
   }
 
-  // Lê o corpo de erro padronizado da API (ErroResponseDTO); se não for JSON, usa mensagem genérica
   if (!resposta.ok) {
+    // Lê o corpo de erro padronizado da API (ErroResponseDTO); se não for JSON, usa mensagem genérica
     const erro = await resposta.json().catch(() => null);
 
     throw new ErroApi(
@@ -56,7 +55,7 @@ async function requisitar(caminho, opcoes) {
 
 // MÉTODOS AUXILIARES
 
-// Monta a query string ignorando parâmetros vazios, para não enviar "?nome=&sort="
+// Monta a query string ignorando parâmetros vazios.
 function montarQuery(params) {
   const query = new URLSearchParams();
 
@@ -94,7 +93,7 @@ function montarQueryListagem(filtros) {
   });
 }
 
-// Garante que o contato siga o formato esperado pela API: apenas dígitos
+// Garante que o contato siga o formato esperado pela API
 function prepararDados(dados) {
   return { ...dados, contato: somenteDigitos(dados.contato) };
 }

@@ -1,15 +1,11 @@
-/**
- * Lista pública de anúncios com busca por nome, filtros e paginação.
- * Também recebe, por parâmetro de rota, uma especialidade vinda dos atalhos da home.
- */
-
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, StyleSheet, TextInput, View } from "react-native";
 
 import { DISPONIBILIDADES, ESPECIALIDADES } from "../../constants/opcoes";
 import { listarProfissionais } from "../../services/api";
+import useVitrine from "../../hooks/useVitrine";
 
 import CardProfissional from "../../components/CardProfissional";
 import MoldeTela from "../../components/MoldeTela";
@@ -26,32 +22,31 @@ import {
 } from "../../constants/cores";
 import { FONTE } from "../../constants/fontes";
 
-// Menor que o padrão da API (9) para que a lista caiba melhor na tela
-const TAMANHO_PAGINA = 5;
-
 // "TODOS"/"TODAS" só existem no app: representam "sem filtro" e nunca são enviados à API
 const FILTRO_DISPONIBILIDADE = [["TODOS", "Todos"], ...DISPONIBILIDADES];
 const FILTRO_ESPECIALIDADE = [["TODAS", "Todas"], ...ESPECIALIDADES];
 
+/**
+ * Lista pública de anúncios com busca por nome, filtros e paginação.
+ * Também recebe, por parâmetro de rota, uma especialidade vinda dos atalhos da home.
+ */
 export default function TelaVitrine() {
   const router = useRouter();
   const { especialidade: especialidadeInicial, t } = useLocalSearchParams();
-
-  const [profissionais, setProfissionais] = useState([]);
-  const [paginaAtual, setPaginaAtual] = useState(0);
-  const [totalPaginas, setTotalPaginas] = useState(1);
-  const [totalElementos, setTotalElementos] = useState(0);
-
-  const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState("");
 
   const [busca, setBusca] = useState("");
   const [disponibilidade, setDisponibilidade] = useState("TODOS");
   const [especialidade, setEspecialidade] = useState("TODAS");
 
-  // Contador de requisições: só a resposta da busca mais recente atualiza a tela.
-  // Evita que uma resposta antiga e lenta sobrescreva uma mais nova (ex.: digitação rápida)
-  const requisicaoAtual = useRef(0);
+  const {
+    profissionais,
+    paginaAtual,
+    totalPaginas,
+    totalElementos,
+    carregando,
+    erro,
+    carregarPagina,
+  } = useVitrine({ busca, disponibilidade, especialidade });
 
   // Aplica a categoria vinda da home. `t` está nas dependências para reagir a toques repetidos
   useEffect(() => {
@@ -60,49 +55,8 @@ export default function TelaVitrine() {
     }
   }, [especialidadeInicial, t]);
 
-  async function carregarPagina(numeroPagina) {
-    requisicaoAtual.current = requisicaoAtual.current + 1;
-    const idDestaRequisicao = requisicaoAtual.current;
-
-    setCarregando(true);
-    setErro("");
-
-    try {
-      const dados = await listarProfissionais({
-        page: numeroPagina,
-        size: TAMANHO_PAGINA,
-        nomeExibicao: busca.trim(),
-        especialidade: especialidade !== "TODAS" ? especialidade : undefined,
-        disponibilidade:
-          disponibilidade !== "TODOS" ? disponibilidade : undefined,
-      });
-
-      if (idDestaRequisicao !== requisicaoAtual.current) return;
-
-      setProfissionais(dados.conteudo);
-      setPaginaAtual(dados.pagina);
-      setTotalPaginas(dados.totalPaginas);
-      setTotalElementos(dados.totalElementos);
-    } catch {
-      if (idDestaRequisicao === requisicaoAtual.current) {
-        setErro("Não foi possível carregar os profissionais.");
-      }
-    } finally {
-      if (idDestaRequisicao === requisicaoAtual.current) {
-        setCarregando(false);
-      }
-    }
-  }
-
-  // Debounce: espera 400 ms sem mudanças antes de buscar, evitando uma requisição por letra digitada.
-  // Qualquer mudança de filtro volta para a página 0.
-  useEffect(() => {
-    const temporizador = setTimeout(() => carregarPagina(0), 400);
-    return () => clearTimeout(temporizador);
-  }, [busca, disponibilidade, especialidade]);
-
   return (
-    // Sem rolagem no MoldeTela: a FlatList cuida da própria rolagem (e a paginação fica no rodapé dela)
+    // a FlatList cuida da própria rolagem (e a paginação fica no rodapé dela)
     <MoldeTela>
       <View style={styles.busca}>
         <Ionicons name="search" size={20} color={VERDE_ESCURO} />
@@ -155,7 +109,6 @@ export default function TelaVitrine() {
               }
             />
           )}
-          style={styles.flatlist}
           contentContainerStyle={styles.lista}
           ListEmptyComponent={
             <Texto style={styles.vazio}>Nenhum profissional encontrado.</Texto>

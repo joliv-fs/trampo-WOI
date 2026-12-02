@@ -1,7 +1,3 @@
-/**
- * Estrutura padrão de toda tela: área segura, cabeçalho com a marca e conteúdo.
- */
-
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -9,6 +5,9 @@ import { FUNDO, TEXTO_SECUNDARIO, VERDE_ESCURO } from "../constants/cores";
 import { FONTE } from "../constants/fontes";
 import Texto from "./Texto";
 
+/**
+ * Estrutura padrão de toda tela: área segura, cabeçalho com a marca e conteúdo.
+ */
 export default function MoldeTela({
   children,
   rolavel = false,
@@ -28,7 +27,8 @@ export default function MoldeTela({
         {rolavel ? (
           <ScrollView
             contentContainerStyle={styles.conteudo}
-            keyboardShouldPersistTaps="handled" // "handled": o primeiro toque num botão funciona mesmo com o teclado aberto
+            // o primeiro toque num botão funciona mesmo com o teclado aberto
+            keyboardShouldPersistTaps="handled"
           >
             {children}
           </ScrollView>

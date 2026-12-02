@@ -10,7 +10,6 @@ export function abrirWhatsApp(profissional) {
 
   // encodeURIComponent: garante que acentos, espaços e "!" não quebrem a URL
   const url = `https://wa.me/55${profissional.contato}?text=${encodeURIComponent(mensagem)}`;
-
   Linking.openURL(url).catch(() =>
     aviso("Ops", "Não foi possível te redirecionar ao WhatsApp."),
   );

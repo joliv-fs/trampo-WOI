@@ -1,8 +1,3 @@
-/**
- * Mostra o estado de uma busca: carregando, erro (com botão de nova tentativa) ou o conteúdo.
- * Pensado para ser usado com o hook useCarregar.
- */
-
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 import Botao from "./Botao";
@@ -10,13 +5,17 @@ import Botao from "./Botao";
 import { TEXTO_SUAVE, VERDE_ESCURO } from "../constants/cores";
 import Texto from "./Texto";
 
+/**
+ * Mostra o estado de uma busca: carregando, erro (com botão de nova tentativa) ou o conteúdo.
+ * Pensado para ser usado com o hook useCarregar.
+ */
 export default function StatusArea({
   carregando,
   erro,
   aoTentarNovamente,
   children,
 }) {
-  // Ordem de prioridade: carregando > erro > conteúdo
+  // prioridade: carregando > erro > conteúdo
   if (carregando) {
     return (
       <ActivityIndicator

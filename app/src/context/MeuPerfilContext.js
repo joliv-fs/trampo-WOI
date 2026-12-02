@@ -1,17 +1,18 @@
 /**
  * Guarda no aparelho o ID do anúncio do próprio profissional ("meu perfil"),
  * já que o app não tem login. O valor persiste entre aberturas do app via AsyncStorage.
- * Expõe: meuId (null = ainda não cadastrou), salvarId e limparId.
  */
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useContext, useEffect, useState } from "react";
 
-const CHAVE = "meuProfissionalId"; // Chave de armazenamento local; mudar este texto faz o app "esquecer" o perfil salvo
+// Chave de armazenamento local; mudar este texto faz o app "esquecer" o perfil salvo
+const CHAVE = "meuProfissionalId";
 const MeuPerfilContext = createContext(null);
 
 export function MeuPerfilProvider({ children }) {
-  const [meuId, setMeuId] = useState(null); // DEV: para criar um do zero OU alterar valor de useState para usar um id já existente no db
+  // DEV: para criar um do zero OU alterar valor de useState para usar um id já existente no db
+  const [meuId, setMeuId] = useState(null);
   const [carregandoId, setCarregandoId] = useState(true);
 
   useEffect(() => {
@@ -22,7 +23,7 @@ export function MeuPerfilProvider({ children }) {
       .finally(() => setCarregandoId(false));
   }, []);
 
-  // String(id): o json-server pode devolver id numérico, a API Spring devolve número; padroniza como texto
+  // padroniza como texto, pois o id pode vir numérico (Spring Boot) ou texto conforme o back-end
   async function salvarId(id) {
     setMeuId(String(id));
     await AsyncStorage.setItem(CHAVE, String(id));
